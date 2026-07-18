@@ -19,4 +19,5 @@ vendor/bundle
 bin
 gems.tags
 tags
+.ruby-lsp/
 !*.gitkeep
