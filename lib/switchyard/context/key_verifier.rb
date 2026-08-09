@@ -96,11 +96,11 @@ module Switchyard
       # @param action [Class] the action class
       # @yield execution block (the action body)
       # @return [Object] the block's return value
-      def self.verify_keys(context, action, &block)
+      def self.verify_keys(context, action, &)
         ReservedKeysVerifier.new(context, action).verify
         ExpectedKeyVerifier.new(context, action).verify
 
-        block.call
+        yield
 
         PromisedKeyVerifier.new(context, action).verify
       end
