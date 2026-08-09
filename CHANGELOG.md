@@ -1,5 +1,14 @@
 ## [Unreleased]
 
+## 7.1.2 (2026-08-09)
+
+### Added
+-  RuboCop plugins `rubocop-performance` and `rubocop-thread_safety`, with targeted excludes for the intentional class-level state; new development dependency `rubocop-thread_safety` (ICH-63) ( 2026-08-09 ) [ sphynx79]
+-  Project mise configuration with Ruby 3.4 and check tasks (`mise run check`, `spec`, `rubocop`) ( 2026-08-09 ) [ sphynx79]
+
+### Changed
+-  README: added the project logo and replaced the flow screenshots with animated GIFs; removed the images no longer referenced ( 2026-08-09 ) [ sphynx79]
+
 ## 7.1.1 (2026-08-03)
 
 ### Fixed
