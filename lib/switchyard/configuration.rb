@@ -36,7 +36,7 @@ module Switchyard
       #
       # @return [Logger]
       def logger
-        @logger = _default_logger unless instance_variable_defined?("@logger")
+        @logger = _default_logger unless instance_variable_defined?(:@logger)
         @logger
       end
 
