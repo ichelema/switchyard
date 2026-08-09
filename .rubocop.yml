@@ -102,8 +102,8 @@ Style/MixinUsage:
   Exclude:
     - 'spec/**/*.rb'
 
-# Stato a livello di classe intenzionale (DSL degli organizer, configurazione,
-# memoizzazione): l'eventuale refactoring thread-safe e' fuori scope qui
+# Intentional class-level state (organizer DSL, configuration, memoization):
+# a thread-safe refactoring is out of scope here
 ThreadSafety/ClassInstanceVariable:
   Exclude:
     - 'lib/switchyard/configuration.rb'
@@ -117,12 +117,12 @@ ThreadSafety/ClassAndModuleAttributes:
     - 'lib/switchyard/configuration.rb'
     - 'lib/switchyard/deprecations.rb'
 
-# @emitted viene mutato in warn: il freeze suggerito romperebbe il codice
+# @emitted is mutated in warn: the suggested freeze would break the code
 ThreadSafety/MutableClassInstanceVariable:
   Exclude:
     - 'lib/switchyard/deprecations.rb'
 
-# Result#map e' il map monadico, non Enumerable#map: la chain e' voluta
+# Result#map is the monadic map, not Enumerable#map: the chain is intentional
 Performance/MapMethodChain:
   Exclude:
     - 'spec/lib/deterministic/result/result_map_spec.rb'
