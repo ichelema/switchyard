@@ -29,6 +29,7 @@ Gem::Specification.new do |gem|
   gem.add_development_dependency("simplecov-cobertura", "~> 3.0")
   gem.add_development_dependency("rubocop", "~> 1.75")
   gem.add_development_dependency("rubocop-performance", "~> 1.20")
+  gem.add_development_dependency("rubocop-thread_safety", "~> 0.7.3")
   gem.add_development_dependency("pry", "~> 0.15")
   gem.add_development_dependency("solargraph", "~> 0.50")
 end

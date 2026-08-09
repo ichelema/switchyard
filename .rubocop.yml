@@ -1,4 +1,6 @@
-# require: rubocop-performance
+plugins:
+  - rubocop-performance
+  - rubocop-thread_safety
 
 AllCops:
   TargetRubyVersion: 3.1
@@ -99,3 +101,28 @@ Style/OneClassPerFile:
 Style/MixinUsage:
   Exclude:
     - 'spec/**/*.rb'
+
+# Stato a livello di classe intenzionale (DSL degli organizer, configurazione,
+# memoizzazione): l'eventuale refactoring thread-safe e' fuori scope qui
+ThreadSafety/ClassInstanceVariable:
+  Exclude:
+    - 'lib/switchyard/configuration.rb'
+    - 'lib/switchyard/deprecations.rb'
+    - 'lib/switchyard/functional/enum.rb'
+    - 'lib/switchyard/functional/null.rb'
+    - 'lib/switchyard/organizer.rb'
+
+ThreadSafety/ClassAndModuleAttributes:
+  Exclude:
+    - 'lib/switchyard/configuration.rb'
+    - 'lib/switchyard/deprecations.rb'
+
+# @emitted viene mutato in warn: il freeze suggerito romperebbe il codice
+ThreadSafety/MutableClassInstanceVariable:
+  Exclude:
+    - 'lib/switchyard/deprecations.rb'
+
+# Result#map e' il map monadico, non Enumerable#map: la chain e' voluta
+Performance/MapMethodChain:
+  Exclude:
+    - 'spec/lib/deterministic/result/result_map_spec.rb'
