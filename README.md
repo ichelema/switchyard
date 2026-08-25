@@ -31,7 +31,7 @@
 
 * [Requirements](#requirements)
 * [Installation](#installation)
-* [Why Switchyard?](#why-switchyard?)
+* [Why Switchyard?](#why-switchyard)
 * [Stopping the Series of Actions](#stopping-the-series-of-actions)
   * [Failing the Context](#failing-the-context)
   * [Skip the Remaining Actions](#skip-the-remaining-actions)
@@ -45,7 +45,7 @@
 * [Logic in Organizers](#logic-in-organizers)
 * [ContextFactory for Faster Action Testing](#contextfactory-for-faster-action-testing)
 * [Functional programming](#functional-programming)
-  * [Pattern](#pattern)
+  * [Pattern](#pattern-overview)
   * [Usage](#functional-usage)
     * [Result: Success & Failure](#functional-usage-success-failure)
     * [Result Chaining](#functional-usage-chaining)
@@ -56,7 +56,7 @@
     * [Coercion](#functional-usage-coercion)
     * [Enum](#functional-usage-enum)
     * [Maybe](#functional-usage-maybe)
-* [Usage](#usage)
+* [Usage](#basic-usage)
 
 ## Requirements
 
@@ -815,7 +815,7 @@ adapter. Two adapters ship with the gem:
   ```ruby
   Switchyard::LocalizationMap.instance[:en] = {
     :foo_action => {
-      :light_service => {
+      :switchyard => {
         :failures => { :exceeded_api_limit => "Exceeded API limit" },
         :successes => { :api_call_ok => "All good" }
       }
@@ -839,7 +839,7 @@ class FooAction
       context.fail!(:exceeded_api_limit)
 
       # The failure message used here equates to:
-      # I18n.t(:exceeded_api_limit, scope: "foo_action.light_service.failures")
+      # I18n.t(:exceeded_api_limit, scope: "foo_action.switchyard.failures")
     end
   end
 end
@@ -858,7 +858,7 @@ module PaymentGateway
       context.fail!(:funds_not_available) if api_service.failed?
       # resolves to:
       # I18n.t(:funds_not_available,
-      #        scope: "payment_gateway/capture_funds.light_service.failures")
+      #        scope: "payment_gateway/capture_funds.switchyard.failures")
     end
   end
 end
@@ -886,7 +886,7 @@ end
 # en.yml
 payment_gateway:
   capture_funds:
-    light_service:
+    switchyard:
       failures:
         funds_not_available: "Unable to process your payment for account ending in %{last_four}"
 ```
@@ -897,14 +897,14 @@ Need a different lookup scheme? Subclass the built‑in adapter and set it in t
 configuration:
 
 ```ruby
-# config/initializers/light_service.rb
+# config/initializers/switchyard.rb
 Switchyard::Configuration.localization_adapter = MyLocalizer.new
 
 # lib/my_localizer.rb
 class MyLocalizer < Switchyard::I18n::LocalizationAdapter
-  # change default scope to: "light_service.failures.<class_path>"
+  # change default scope to: "switchyard.failures.<class_path>"
   def i18n_scope_from_class(action_class, type)
-    "light_service.#{type.pluralize}.#{action_class.name.underscore}"
+    "switchyard.#{type.pluralize}.#{action_class.name.underscore}"
   end
 end
 ```
@@ -1098,9 +1098,9 @@ without boilerplate.
 | **Maybe**                        | Wrap any object that *might be `nil`* to avoid endless `nil?` checks.                                                   | Chain safe calls; `Null` swallows method calls. |
 | **Enums** (custom ADTs)          | Define your own tagged unions when the built-ins don’t fit.                                                             | Full pattern-matching support.                  |
 
-### Usage
+### Usage <a name="functional-usage"></a>
 
-### Result – Success / Failure
+### Result – Success / Failure <a name="functional-usage-success-failure"></a>
 
 ```ruby
 Success(1).to_s                        # => "1"
@@ -1162,7 +1162,7 @@ Success(params) >>
   build_response
 ```
 
-### Sequencing (do-notation) – in_sequence
+### Sequencing (do-notation) – in_sequence <a name="functional-usage-sequencing"></a>
 
 When a pipeline needs the intermediate values of earlier steps, chaining alone
 gets awkward. `in_sequence` (ported from the [deterministic](https://github.com/pzol/deterministic)
@@ -1195,7 +1195,7 @@ end
 * `and_yield { ... }` – mandatory final step; its `Result` is the value of the
   whole `in_sequence` block.
 
-#### Complex Example in a Builder Action
+#### Complex Example in a Builder Action <a name="functional-usage-complex-action"></a>
 
 ```ruby
 class Foo
@@ -1269,7 +1269,7 @@ end
 Success(1) >= method(:error) # Failure(RuntimeError(error 1))
 ```
 
-### Pattern matching
+### Pattern matching <a name="functional-usage-pattern-matching"></a>
 
 Now that you have some result, you want to control flow by providing patterns.
 `#match` can match by
@@ -1324,7 +1324,7 @@ end # => NoMatchError
 
 Matches must be exhaustive, otherwise an error will be raised, showing the variants which have not been covered.
 
-### Option
+### Option <a name="functional-usage-option"></a>
 
 ```ruby
 Some(1).some?                          # #=> true
@@ -1367,7 +1367,7 @@ Some(1) + None                         # => Some(1)
 Some([1]) + None + Some([2])           # => Some([1, 2])
 ```
 
-### Coercion
+### Coercion <a name="functional-usage-coercion"></a>
 
 ```ruby
 Option.any?(nil)                       # => None
@@ -1390,7 +1390,7 @@ Some(1).match {
 }                                      # => 2
 ```
 
-### Maybe
+### Maybe <a name="functional-usage-maybe"></a>
 
 The simplest NullObject wrapper there can be. It adds `#some?` and `#null?` to `Object` though.
 
@@ -1407,7 +1407,7 @@ Maybe(nil).some?      # => false
 Maybe({}).some?       # => true
 ```
 
-### Enums (custom ADTs)
+### Enums (custom ADTs) <a name="functional-usage-enum"></a>
 
 All the above are implemented using enums, see their definition, for more details.
 
@@ -1503,7 +1503,7 @@ Threenum.Nullary + Threenum.Unary(1)   # => Unary(1)
 
 All matches must be exhaustive; otherwise NoMatchError is raised.
 
-## Usage
+## Usage <a name="basic-usage"></a>
 
 Based on the refactoring example above, just create an organizer object that calls the
 actions in order and write code for the actions. That's it.
