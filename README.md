@@ -1060,7 +1060,7 @@ the behaviour you want to test.
 
 ```ruby
 require "spec_helper"
-require "light-service/testing"
+require "switchyard/testing"
 
 RSpec.describe ETL::SetsUpMappingsAction do
   let(:context) do
