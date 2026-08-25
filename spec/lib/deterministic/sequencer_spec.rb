@@ -418,7 +418,7 @@ describe Switchyard::Sequencer do
       Class.new do
         include Switchyard::Prelude
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def call(input)
           in_sequence do
             get(:sanitized_input) { sanitize(input) }
@@ -433,7 +433,6 @@ describe Switchyard::Sequencer do
             and_yield             { format_response(response) }
           end
         end
-        # rubocop:enable Metrics/AbcSize
 
         def sanitize(input)
           sanitized_input = input

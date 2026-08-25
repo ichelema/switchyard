@@ -32,9 +32,8 @@ describe Switchyard::Enum do
       expect { n.value }.to raise_error NoMethodError
       expect(n.inspect).to eq "Nullary"
       expect(n.to_s).to eq ""
-      # rubocop:disable Lint/EmptyBlock
+      # rubocop:disable-next Lint/EmptyBlock
       expect(n.fmap {}).to eq n
-      # rubocop:enable Lint/EmptyBlock
     end
 
     it "Unary" do

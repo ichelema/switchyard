@@ -504,9 +504,8 @@ module TestDoubles
   class NullAction
     extend Switchyard::Action
 
-    # rubocop:disable Lint/EmptyBlock
+    # rubocop:disable-next Lint/EmptyBlock
     executed { |_ctx| }
-    # rubocop:enable Lint/EmptyBlock
   end
 
   class TestIterate
