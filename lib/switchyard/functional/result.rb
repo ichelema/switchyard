@@ -56,7 +56,7 @@ module Switchyard
     #   class Result::Failure < Result; end
   end
 
-  # rubocop:disable Metrics/BlockLength
+  # rubocop:disable-next Metrics/BlockLength
   Switchyard.impl(Result) do
     # Chains a successful result through a monadic function.
     #
@@ -181,7 +181,6 @@ module Switchyard
       try(proc, &block)
     end
   end
-  # rubocop:enable Metrics/BlockLength
 end
 
 module Switchyard

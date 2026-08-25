@@ -132,7 +132,7 @@ module Switchyard
 
       private
 
-      # rubocop:disable Metrics/MethodLength, Metrics/CyclomaticComplexity
+      # rubocop:disable-next Metrics/MethodLength, Metrics/CyclomaticComplexity
       def prepare_sequenced_operations
         operations = @operations
 
@@ -161,7 +161,6 @@ module Switchyard
           end
         end
       end
-      # rubocop:enable Metrics/MethodLength, Metrics/CyclomaticComplexity
     end
 
     # Delegates method calls to the wrapped instance, checking bound

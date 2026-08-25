@@ -40,14 +40,13 @@ module Switchyard
 
         private
 
-        # rubocop:disable Style/MultilineIfModifier
+        # rubocop:disable-next Style/MultilineIfModifier
         def validate_arguments(**args)
           raise(
             ArgumentError,
             "Expected keyword arguments: [:value, :when, :else]. Given: #{args.keys}"
           ) unless args.keys.intersection(mandatory_arguments).count == mandatory_arguments.count
         end
-        # rubocop:enable Style/MultilineIfModifier
 
         def mandatory_arguments
           %i[value when else]

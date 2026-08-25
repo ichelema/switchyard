@@ -69,17 +69,15 @@ module Switchyard
     # @raise [NotMonadError] if the function does not return the correct type
     def bind(proc = nil, &block)
       (proc || block).call(value).tap do |result|
-        # rubocop:disable Style/CaseEquality
+        # rubocop:disable-next Style/CaseEquality
         parent = self.class.superclass === Object ? self.class : self.class.superclass
-        # rubocop:enable Style/CaseEquality
         unless result.is_a? parent
           raise NotMonadError, "Expected #{result.inspect} to be an #{parent}"
         end
       end
     end
-    # rubocop:disable Naming/MethodName
+    # rubocop:disable-next Naming/MethodName
     alias :'>>=' :bind
-    # rubocop:enable Naming/MethodName
 
     # Unwraps and returns the inner value.
     #

@@ -157,7 +157,7 @@ module Switchyard
       # @param parent [Class] the enum module
       # @param args [Array<Symbol>] argument names
       # @return [Class] the variant class
-      # rubocop:disable Metrics/MethodLength
+      # rubocop:disable-next Metrics/MethodLength
       def self.create(parent, args)
         if args.include? :value
           raise ArgumentError, "#{args} may not contain the reserved name :value"
@@ -200,7 +200,6 @@ module Switchyard
 
         dt
       end
-      # rubocop:enable Metrics/MethodLength
       class << self
         public :new
       end
