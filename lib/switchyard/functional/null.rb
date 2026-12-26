@@ -2,8 +2,9 @@
 
 # The simplest NullObject — a do-nothing substitute for any interface.
 #
-# Requires an explicit `require 'switchyard/functional/maybe'`; not loaded
-# by default.
+# Loaded by `require 'switchyard'`. The `Maybe()` helper and the `Object`
+# extension are separate: they need an explicit
+# `require 'switchyard/functional/maybe'`.
 #
 # @deprecated Use {Switchyard::Option} instead.
 #
