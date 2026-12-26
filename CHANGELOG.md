@@ -1,5 +1,18 @@
 ## [Unreleased]
 
+### Added
+- Signed releases on RubyGems and [installation with HighSecurity](README.md#setup).
+- Ten runnable [examples](examples), each checked against the output it documents by `spec/examples_spec.rb`.
+- API documentation site at [ichelema.github.io/switchyard](https://ichelema.github.io/switchyard/), published on every release tag.
+
+### Changed
+- Replaced the login example with a runnable quick start and moved the detailed documentation into [six guides](README.md#documentation).
+- Updated the gem homepage to point to `ichelema/switchyard`.
+
+### Fixed
+- Removed the duplicate `frozen_string_literal` comment that made `ruby -w` print a warning when the gem loads.
+- Corrected the API documentation of `with_callback`: it takes an action, not a lambda.
+
 ## [7.1.2] - 2026-08-09
 
 ### Added
@@ -32,6 +45,12 @@
 La gem viene rinominata da `functional-light-service` a `switchyard`; anche il
 repository GitHub passa da `sphynx79/functional-light-service` a
 `sphynx79/switchyard`. Nessun cambiamento funzionale rispetto alla 6.2.0.
+
+### Migrazione alla 7.0
+
+- Nel `Gemfile`, sostituisci `functional-light-service` con `switchyard` ed esegui `bundle install`.
+- Aggiorna i percorsi di caricamento: `require "switchyard"` e, nei test, `require "switchyard/testing"`.
+- Sostituisci il namespace `FunctionalLightService` con `Switchyard`.
 
 ### Changed
 -  Rinominata la gem in `switchyard` (nome del pacchetto RubyGems, gemspec, require path, URL homepage) ( 2026-07-30 ) [ sphynx79]
@@ -66,8 +85,17 @@ support; solo aggiunte retro-compatibili).
 
 ## [6.0.0] - 2026-07-03
 
-Release maggiore guidata da un audit tecnico completo (vedi `AUDIT-functional-light-service.md`
-e la sezione "Upgrading to 6.0" del README). Richiede **Ruby >= 3.1** (testato fino a Ruby 4.0).
+### Migrazione alla 6.0
+
+Richiede **Ruby >= 3.1** (testato fino a Ruby 4.0).
+
+- Usa `fetch(:chiave, nil)` se vuoi `nil` per una chiave assente. Senza un valore predefinito, `fetch` genera `KeyError`.
+- Leggi e scrivi gli alias come nomi alternativi. `to_h` contiene solo le chiavi originali.
+- Rinomina le chiavi di `expects` e `promises` che coincidono con metodi di `Hash` o `Context`. Non usare `:_aliases`, `:_before_actions` e `:_after_actions`.
+- Usa `None` al posto di `Some(nil)` e cambia l'esito con `succeed!` o `fail!`, non con `outcome=`.
+- Crea un contesto per ogni chiamata. Non condividere un contesto attivo tra thread.
+- Nei blocchi annidati, `skip_remaining!` salta solo i passi restanti nel blocco corrente. Dentro `iterate` il ciclo prosegue con il prossimo elemento.
+- Sostituisci `Maybe` e `Null` con `Option`, `Result#>=` con `try` e `Result#<<` con `pipe`. Combina i valori in modo esplicito al posto di `Result#+` e `Option#+`. Per silenziare gli avvisi usa `Switchyard::Deprecations.silenced = true`.
 
 ### Fixed
 -  Gli hook before_actions/after_actions dichiarativi non vengono piu consumati dalla prima chiamata dell'organizer (bug critico + race condition in multi-thread) ( 2026-07-03 ) [ sphynx79]
