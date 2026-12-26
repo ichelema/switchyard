@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: '3.4'
+
+      - name: Build, sign and verify Switchyard
+        env:
+          GEM_SIGNING_KEY: ${{ secrets.GEM_SIGNING_KEY }}
+          GEM_PRIVATE_KEY_PASSPHRASE: ${{ secrets.GEM_PRIVATE_KEY_PASSPHRASE }}
+          GEM_PUBLIC_CERT: ${{ vars.GEM_PUBLIC_CERT }}
+        run: |
+          HOME="$(mktemp -d)" ruby -rrubygems/package -ropenssl <<'RUBY'
+          key = ENV.delete('GEM_SIGNING_KEY')
+          passphrase = ENV.delete('GEM_PRIVATE_KEY_PASSPHRASE')
+          cert = ENV.fetch('GEM_PUBLIC_CERT', '')
+          abort 'Missing GEM_SIGNING_KEY' if key.to_s.empty?
+          abort 'Missing GEM_PRIVATE_KEY_PASSPHRASE' if passphrase.to_s.empty?
+          abort 'Missing GEM_PUBLIC_CERT' if cert.empty?
+
+          spec = Gem::Specification.load('switchyard.gemspec')
+          abort "Expected tag v#{spec.version}" unless ENV.fetch('GITHUB_REF_NAME') == "v#{spec.version}"
+
+          certificate = OpenSSL::X509::Certificate.new(cert)
+          spec.signing_key = OpenSSL::PKey.read(key, passphrase)
+          spec.cert_chain = [certificate.to_pem]
+          file = Gem::Package.build(spec)
+          Gem::Security.trust_dir.trust_cert(certificate)
+          Gem::Package.new(file, Gem::Security::HighSecurity).verify
+          RUBY
+
+      # Register ichelema/switchyard and release.yml as the trusted publisher on RubyGems.
+      - uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
+      - run: gem push "switchyard-${GITHUB_REF_NAME#v}.gem"
