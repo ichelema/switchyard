@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "dry/inflector"
+require "switchyard/inflector"
 
 module Switchyard
   module Organizer
@@ -17,9 +17,6 @@ module Switchyard
     class Iterate
       extend ScopedReducable
 
-      # @return [Dry::Inflector] used to singularise the collection key
-      INFLECTOR = Dry::Inflector.new
-
       # Builds a lambda that iterates the collection.
       #
       # The singular form of `collection_key` is computed once when the
@@ -30,7 +27,7 @@ module Switchyard
       # @param steps [Array<Class, Proc>] actions per item
       # @return [Proc] callable step
       def self.run(organizer, collection_key, steps)
-        item_key = INFLECTOR.singularize(collection_key).to_sym
+        item_key = Switchyard::Inflector.singularize(collection_key).to_sym
 
         ->(ctx) do
           return ctx if ctx.stop_processing?

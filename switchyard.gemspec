@@ -17,7 +17,6 @@ Gem::Specification.new do |gem|
   gem.version       = Switchyard::VERSION
   gem.required_ruby_version = '>= 3.1.0'
 
-  gem.add_runtime_dependency("dry-inflector", ">= 0.2.1", "< 2")
   # logger non e' piu una default gem da Ruby 3.5/4.0: senza questa
   # dichiarazione `require 'logger'` fallisce sotto Bundler
   gem.add_runtime_dependency("logger", "~> 1.5")

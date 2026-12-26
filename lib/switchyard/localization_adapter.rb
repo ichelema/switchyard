@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require 'dry/inflector'
+require 'switchyard/inflector'
 
 module Switchyard
   # Built-in localisation adapter using a static {LocalizationMap}.
@@ -10,9 +10,6 @@ module Switchyard
   #
   # @see I18n::LocalizationAdapter for the I18n-backed variant
   class LocalizationAdapter
-    # @return [Dry::Inflector] used to underscore action class names
-    INFLECTOR = Dry::Inflector.new
-
     # Looks up or returns a failure message.
     #
     # When `message_or_key` is a `Symbol`, it is looked up in the
@@ -24,7 +21,7 @@ module Switchyard
     # @return [String] the resolved message
     def failure(message_or_key, action_class, options = {})
       find_translated_message(message_or_key,
-                              INFLECTOR.underscore(action_class.to_s),
+                              Switchyard::Inflector.underscore(action_class.to_s),
                               options.merge(:type => :failures))
     end
 
@@ -36,7 +33,7 @@ module Switchyard
     # @return [String] the resolved message
     def success(message_or_key, action_class, options = {})
       find_translated_message(message_or_key,
-                              INFLECTOR.underscore(action_class.to_s),
+                              Switchyard::Inflector.underscore(action_class.to_s),
                               options.merge(:type => :successes))
     end
 
