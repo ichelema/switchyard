@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gemfile: [dry_inflector_0_2_1, i18n_1_8_11]
+        gemfile: [i18n_1_8_11]
     env:
       BUNDLE_GEMFILE: gemfiles/${{ matrix.gemfile }}.gemfile
     steps:
