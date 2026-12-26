@@ -126,7 +126,7 @@ Add `i18n` to your application and load it before the first localization
 lookup. Switchyard caches the adapter it selects. I18n uses its own locale
 and supports interpolation. Run this example separately from the previous one.
 
-For a nested action, `dry-inflector` converts `PaymentGateway::CaptureFunds`
+For a nested action, Switchyard converts `PaymentGateway::CaptureFunds`
 to the single key `payment_gateway/capture_funds`. Save this as `en.yml`:
 
 ```yaml
@@ -171,11 +171,13 @@ require "i18n"
 require "switchyard"
 
 class MyLocalizer < Switchyard::I18n::LocalizationAdapter
+  OUTCOMES = { failure: "failures", success: "successes" }.freeze
+
   private
 
   def i18n_scope_from_class(action_class, type)
-    inflector = Dry::Inflector.new
-    "switchyard.#{inflector.pluralize(type)}.#{inflector.underscore(action_class.name)}"
+    action = action_class.name.gsub("::", "/").gsub(/([a-z\d])([A-Z])/, '\1_\2').downcase
+    "switchyard.#{OUTCOMES.fetch(type)}.#{action}"
   end
 end
 

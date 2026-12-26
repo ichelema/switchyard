@@ -1,5 +1,13 @@
 ## [Unreleased]
 
+### Changed
+- Switchyard no longer depends on `dry-inflector`: it includes the inflection rules it needs, copied from dry-inflector 1.3.1. `logger`, which ships with Ruby, is the only runtime dependency.
+- With dry-inflector 1.2.0 or older, which is the newest version for Ruby 3.1, a few results were different: `iterate(:taxes, ...)` set `:taxis` and now sets `:tax`, and the message key of a class such as `XMLId` was `xml_id` and is now `xmlid`.
+
+### Removed
+- The constants `Switchyard::LocalizationAdapter::INFLECTOR` and `Switchyard::Organizer::Iterate::INFLECTOR`.
+- `Dry::Inflector` is no longer loaded by Switchyard. If your code uses it, for example in a custom localization adapter, add `dry-inflector` to your Gemfile.
+
 ## [7.2.0] - 2026-12-26
 
 ### Added

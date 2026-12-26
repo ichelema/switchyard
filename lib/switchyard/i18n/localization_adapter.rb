@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require 'dry/inflector'
+require 'switchyard/inflector'
 
 module Switchyard
   # Namespace for the {LocalizationAdapter I18n-backed localisation adapter}.
@@ -14,6 +14,9 @@ module Switchyard
     # `<underscored_action_name>.switchyard.<type>`.
     #
     class LocalizationAdapter
+      # @return [Hash{Symbol => String}] the scope segment of each message type
+      SCOPES = { :failure => 'failures', :success => 'successes' }.freeze
+
       # Looks up or returns a failure message via `I18n.t`.
       #
       # @param message_or_key [String, Symbol] literal or I18n key
@@ -63,8 +66,7 @@ module Switchyard
       end
 
       def i18n_scope_from_class(action_class, type)
-        inflector = Dry::Inflector.new
-        "#{inflector.underscore(action_class.name)}.switchyard.#{inflector.pluralize(type)}"
+        "#{Switchyard::Inflector.underscore(action_class.name)}.switchyard.#{SCOPES.fetch(type)}"
       end
     end
   end
