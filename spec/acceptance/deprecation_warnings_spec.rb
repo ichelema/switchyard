@@ -1,6 +1,8 @@
 require 'spec_helper'
 
 describe "deprecation warnings" do
+  include Switchyard::Prelude::Result
+
   around do |example|
     Switchyard::Deprecations.silenced = false
     Switchyard::Deprecations.reset!
@@ -31,8 +33,6 @@ describe "deprecation warnings" do
   end
 
   context "when using the exotic operators" do
-    include Switchyard::Prelude::Result
-
     it "warns once per process" do
       expect { Success(1) << ->(_v) {} }
         .to output(/Result#<< is deprecated/).to_stderr
@@ -69,8 +69,6 @@ describe "deprecation warnings" do
   end
 
   context "when silenced" do
-    include Switchyard::Prelude::Result
-
     it "emits nothing" do
       Switchyard::Deprecations.silenced = true
       expect { Success(1) << ->(_v) {} }.not_to output.to_stderr
