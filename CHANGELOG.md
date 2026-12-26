@@ -1,12 +1,12 @@
 ## [Unreleased]
 
 ### Added
-- Signed releases on RubyGems and [installation with HighSecurity](README.md#setup).
-- Ten runnable [examples](examples), each checked against the output it documents by `spec/examples_spec.rb`.
+- Signed releases on RubyGems and installation with the HighSecurity trust policy: see Setup in the README.
+- Ten runnable examples in `examples/`, each checked against the output it documents by `spec/examples_spec.rb`.
 - API documentation site at [ichelema.github.io/switchyard](https://ichelema.github.io/switchyard/), published on every release tag.
 
 ### Changed
-- Replaced the login example with a runnable quick start and moved the detailed documentation into [six guides](README.md#documentation).
+- Replaced the login example with a runnable quick start and moved the detailed documentation into six guides in `docs/`.
 - Updated the gem homepage to point to `ichelema/switchyard`.
 
 ### Fixed
