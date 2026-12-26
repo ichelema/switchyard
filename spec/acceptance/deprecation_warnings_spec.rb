@@ -1,9 +1,8 @@
 require 'spec_helper'
-# Maybe()/Null and the Object monkey-patch are opt-in: they are not part
-# of the gem's default require chain
-require 'switchyard/functional/maybe'
 
 describe "deprecation warnings" do
+  include Switchyard::Prelude::Result
+
   around do |example|
     Switchyard::Deprecations.silenced = false
     Switchyard::Deprecations.reset!
@@ -33,17 +32,13 @@ describe "deprecation warnings" do
     end
   end
 
-  context "when using Maybe/Null" do
-    it "warns once per process" do
-      expect { Maybe(nil) }
-        .to output(%r{Maybe\(\)/Null are deprecated}).to_stderr
-      # warn-once: la seconda invocazione non emette nulla
-      expect { Maybe(nil) }.not_to output.to_stderr
-    end
-  end
-
   context "when using the exotic operators" do
-    include Switchyard::Prelude::Result
+    it "warns once per process" do
+      expect { Success(1) << ->(_v) {} }
+        .to output(/Result#<< is deprecated/).to_stderr
+      # warn-once: la seconda invocazione non emette nulla
+      expect { Success(1) << ->(_v) {} }.not_to output.to_stderr
+    end
 
     it "Result#>= warns and delegates to #try" do
       result = nil
@@ -76,7 +71,7 @@ describe "deprecation warnings" do
   context "when silenced" do
     it "emits nothing" do
       Switchyard::Deprecations.silenced = true
-      expect { Maybe(nil) }.not_to output.to_stderr
+      expect { Success(1) << ->(_v) {} }.not_to output.to_stderr
     end
   end
 end

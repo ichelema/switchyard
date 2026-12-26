@@ -2,8 +2,6 @@
 --markup markdown
 --readme README.md
 --no-private
---exclude lib/switchyard/functional/null\.rb
---exclude lib/switchyard/functional/maybe\.rb
 lib/**/*.rb
 -
 README.md

@@ -234,9 +234,8 @@ Free
 ```
 
 See the [Option specs](../spec/lib/deterministic/option_spec.rb) for more
-guards. In older applications, explicitly loading `switchyard/functional/maybe`
-adds `some?` and `null?` to `Object`. Prefer `Option` in new code: it doesn't
-change every object in the process.
+guards. If your code used the removed `Maybe` and `Null`, see
+[Move from Maybe and Null to Option](#move-from-maybe-and-null-to-option).
 
 ## Custom enums
 
@@ -293,5 +292,44 @@ Both forms unpack the fields in declaration order. The guard names `a` and
 `b` come from the branch parameters. Use `Integer` rather than the old
 `Fixnum` constant.
 
-For more examples see the [enum specs](../spec/readme_spec.rb). For older
-APIs such as `Maybe` and `Null`, see the [6.0 migration notes](../CHANGELOG.md#600---2026-07-03).
+For more examples see the [enum specs](../spec/readme_spec.rb). To replace
+the removed `Maybe` and `Null`, see the next section.
+
+## Move from Maybe and Null to Option
+
+Switchyard no longer includes `Maybe()`, `Null` or the `some?` and `null?`
+methods on every object. Remove any `require` of `switchyard/functional/maybe`
+or `switchyard/functional/null`, and wrap the value with `Option.some?`.
+
+This example handles a missing user, a user without a name and Ada. The name
+can be nil too, so the block returns an option and the chain uses `map`.
+
+```ruby
+require "switchyard"
+
+User = Struct.new(:name)
+[nil, User.new(nil), User.new("Ada")].each do |user|
+  name = Switchyard::Option.some?(user).map { |u| Switchyard::Option.some?(u.name) }
+  puts name.value_or("anonymous")
+end
+```
+
+```text
+anonymous
+anonymous
+Ada
+```
+
+`Option` isn't a drop-in replacement. Check these differences in your code:
+
+| Before | With `Option` |
+| --- | --- |
+| `Maybe(5)` returned `5` | `Option.some?(5)` returns `Some(5)`. Read the value with `value_or`. |
+| `Maybe(user).name` returned `nil` for a nil name | `fmap` raises `ArgumentError` when its block returns `nil`. Use `map` as above. |
+| `Maybe(x).name` called `name` on `x`, or returned `Null` | An option answers with its own methods, such as `name`, `==`, `empty?` and `map`: `None.name` is `"None"` and `Option.some?([]).empty?` is `false`. A method that it doesn't have raises `NoMethodError`. Call the methods of the value inside the block. |
+| `"a" + Maybe(nil)` returned `"a"` | An option doesn't convert implicitly to a string or an array: this raises `TypeError`. Use `value_or("")` or `value_or([])`. Interpolation and `to_s` work, and give an empty string for `None`. |
+| `x.null?` and `x.some?` worked on every object | Use `none?` and `some?` on an option, or `x.nil?`. A plain `nil` answered `false` to `null?`. |
+| `Null.mimic(SomeClass)` | There is no replacement. |
+
+For the other APIs deprecated in 6.0, see the
+[6.0 migration notes](../CHANGELOG.md#600---2026-07-03).

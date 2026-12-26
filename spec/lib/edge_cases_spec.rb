@@ -1,5 +1,4 @@
 require 'spec_helper'
-require 'switchyard/functional/maybe'
 
 describe "edge cases and error paths" do
   include Switchyard::Prelude::Result
@@ -23,34 +22,27 @@ describe "edge cases and error paths" do
     end
   end
 
-  describe "Object monkey patch (opt-in via functional/maybe)" do
-    it "defines null? and some? on every object" do
-      expect("anything".null?).to be(false)
-      expect("anything".some?).to be(true)
-    end
-  end
-
-  describe Null do
-    it "class-level unknown messages return the singleton" do
-      expect(Null.anything_at_all).to eq(Null.instance)
+  describe "removed Null, Maybe() and Object extension" do
+    it "defines no global Null class" do
+      expect(Object.const_defined?(:Null)).to be(false)
     end
 
-    it "class-level respond_to? is permissive" do
-      expect(Null.respond_to?(:anything_at_all)).to be(true)
+    # Maybe was a private method of Object: respond_to? does not see it
+    it "defines no global Maybe method" do
+      expect(Object.private_method_defined?(:Maybe)).to be(false)
     end
 
-    it "compares equal to another Null" do
-      expect(Null.instance == Null.instance).to be(true) # rubocop:disable Lint/BinaryOperatorWithIdenticalOperands
-      expect(Null.instance == "not null").to be(false)
+    it "does not add null? and some? to every object" do
+      expect(Object.method_defined?(:null?)).to be(false)
+      expect(Object.method_defined?(:some?)).to be(false)
     end
 
-    it "a mimic only responds to the mimicked interface" do
-      klass = Class.new { def foo; end }
-      mimic = Null.mimic(klass)
+    # maybe.rb was opt-in: the examples above pass even if the file is there.
+    # A require would add the methods to Object for the whole suite
+    it "ships neither null.rb nor maybe.rb" do
+      functional = File.expand_path("../../lib/switchyard/functional", __dir__)
 
-      expect(mimic.respond_to?(:foo)).to be(true)
-      expect(mimic.respond_to?(:bar)).to be(false)
-      expect { mimic.bar }.to raise_error(NoMethodError)
+      expect(Dir.children(functional)).not_to include("null.rb", "maybe.rb")
     end
   end
 
