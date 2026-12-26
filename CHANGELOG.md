@@ -2,6 +2,7 @@
 
 ### Changed
 - Switchyard no longer depends on `dry-inflector`: it includes the inflection rules it needs, copied from dry-inflector 1.3.1. `logger`, which ships with Ruby, is the only runtime dependency.
+- The installation with the HighSecurity trust policy no longer needs to install unsigned gems first.
 - With dry-inflector 1.2.0 or older, which is the newest version for Ruby 3.1, a few results were different: `iterate(:taxes, ...)` set `:taxis` and now sets `:tax`, and the message key of a class such as `XMLId` was `xml_id` and is now `xmlid`.
 
 ### Removed
