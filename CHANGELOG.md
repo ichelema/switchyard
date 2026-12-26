@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [7.2.0] - 2026-12-26
+
 ### Added
 - Signed releases on RubyGems and installation with the HighSecurity trust policy: see Setup in the README.
 - Ten runnable examples in `examples/`, each checked against the output it documents by `spec/examples_spec.rb`.
