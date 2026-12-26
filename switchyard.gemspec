@@ -5,10 +5,12 @@ Gem::Specification.new do |gem|
   gem.email         = ["miboscol@gmail.com"]
   gem.description   = %q{Switchyard combines the Organizer/Action/Context pattern of LightService with functional programming constructs (Result/Option monads, pattern matching) inspired by Deterministic: complex workflows are organized into small single-purpose actions with functional error handling.}
   gem.summary       = %q{A service skeleton with an emphasis on simplicity with a pinch a functional programming}
-  gem.homepage      = "https://github.com/sphynx79/switchyard"
+  gem.homepage      = "https://github.com/ichelema/switchyard"
   gem.license       = "MIT"
+  gem.metadata      = { "documentation_uri" => "https://ichelema.github.io/switchyard/" }
 
-  gem.files         = `git ls-files`.split($\)
+  # The documentation site (site/, .yard-galtzo.yml) stays out of the package
+  gem.files         = `git ls-files`.split($\).grep_v(%r{\A(site/|\.yard-galtzo\.yml\z)})
   gem.executables   = gem.files.grep(%r{^bin/}).map{ |f| File.basename(f) }
   gem.name          = "switchyard"
   gem.require_paths = ["lib"]
