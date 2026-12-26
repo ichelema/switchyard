@@ -48,7 +48,7 @@ sides at once:
 ## Requirements
 
 - Ruby 3.1 or newer.
-- The gems `dry-inflector` and `logger`. RubyGems installs them with Switchyard.
+- The `logger` gem, which ships with Ruby.
 
 ## Setup
 
@@ -57,8 +57,6 @@ To install _with_ security, run:
 ```sh
 # 💡 Skip this line if you already have the public certificate installed.
 gem cert --add <(curl --compressed --location https://ichelema.it/gems.pem)
-# HighSecurity rejects unsigned gems, and dry-inflector and logger are unsigned: install them first.
-gem install dry-inflector logger
 gem install switchyard --trust-policy HighSecurity
 ```
 
