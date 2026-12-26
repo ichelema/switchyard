@@ -8,7 +8,7 @@ module Switchyard
   # (e.g. in test suites) and re-enabled by clearing the emission history.
   #
   # @example
-  #   Switchyard::Deprecations.warn("Maybe() is deprecated; use Option instead")
+  #   Switchyard::Deprecations.warn("Result#<< is deprecated; use #pipe instead")
   #
   # @example Silencing in a test suite
   #   Switchyard::Deprecations.silenced = true

@@ -21,12 +21,11 @@ end
 require "i18n"
 require "switchyard"
 require "switchyard/testing"
-require "switchyard/functional/null"
 require "support"
 require "test_doubles"
 require "stringio"
 
-# Deprecated APIs (Maybe/Null, exotic operators) remain under test:
+# Deprecated APIs (exotic operators) remain under test:
 # warnings are silenced globally and re-enabled only in the specs
 # that verify them
 Switchyard::Deprecations.silenced = true
