@@ -36,6 +36,14 @@ describe "edge cases and error paths" do
       expect(Object.method_defined?(:null?)).to be(false)
       expect(Object.method_defined?(:some?)).to be(false)
     end
+
+    # maybe.rb was opt-in: the examples above pass even if the file is there.
+    # A require would add the methods to Object for the whole suite
+    it "ships neither null.rb nor maybe.rb" do
+      functional = File.expand_path("../../lib/switchyard/functional", __dir__)
+
+      expect(Dir.children(functional)).not_to include("null.rb", "maybe.rb")
+    end
   end
 
   describe "enum error paths" do
