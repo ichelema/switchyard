@@ -213,20 +213,32 @@ module Switchyard
         Execute.run(code_block || block)
       end
 
-      # Wraps steps with a before/after pair.
+      # Lets an action run a set of steps through a callback.
       #
-      # The given action is executed before and after each step in the
-      # pipeline. It receives the context and must call `yield` in
-      # between (middleware style).
+      # The action is executed once. It finds a callable under
+      # `ctx.callback`: each `ctx.callback.call(ctx)` runs the given steps.
+      # Use it when the action decides how often the steps run, for
+      # example once per record it reads.
       #
       # @example
-      #   with_callback(->(ctx, &blk) { TimeMeasure.measure(ctx, &blk) },
-      #                 [FetchData, TransformData])
+      #   class ReadRows
+      #     extend Switchyard::Action
+      #     expects :rows, :callback
       #
-      # @param action [Proc] middleware that receives the context and a
-      #   block to call
-      # @param steps [Array<Class, Proc>] actions wrapped by the callback
-      # @return [Array<WithCallback>] wrapper steps
+      #     executed do |ctx|
+      #       ctx.rows.each do |row|
+      #         ctx[:row] = row
+      #         ctx.callback.call(ctx)
+      #       end
+      #     end
+      #   end
+      #
+      #   with_callback(ReadRows, [ParseRow, SaveRow])
+      #
+      # @param action [Class] an action (extending {Action}) that calls
+      #   `ctx.callback`
+      # @param steps [Array<Class, Proc>] actions run by each callback call
+      # @return [Proc] callable step
       def with_callback(action, steps)
         WithCallback.run(self, action, steps)
       end
