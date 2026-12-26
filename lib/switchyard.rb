@@ -4,8 +4,6 @@ require 'logger'
 
 require 'switchyard/version'
 
-# frozen_string_literal: true
-
 # Switchyard — a service skeleton with functional-programming constructs.
 #
 # Combines the Organizer / Action / Context pattern with Result and Option
