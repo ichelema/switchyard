@@ -1,0 +1,7 @@
+# Gems of the documentation site (.github/workflows/docs.yml). A separate
+# Gemfile: yard-galtzo requires Ruby >= 3.2, and the CI installs the main
+# Gemfile also with Ruby 3.1.
+source 'https://rubygems.org'
+
+gem 'yard', '~> 0.9'
+gem 'yard-galtzo', '~> 0.1.1'

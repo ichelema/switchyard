@@ -1,0 +1,12 @@
+# Top bar of the documentation site (yard-galtzo theme, .github/workflows/docs.yml).
+wordmark: switchyard
+home_url: https://ichelema.github.io/switchyard/
+board_enabled: false
+nav:
+  - label: Docs
+    href: index.html
+    active: true
+  - label: GitHub
+    href: https://github.com/ichelema/switchyard
+  - label: RubyGems
+    href: https://rubygems.org/gems/switchyard
