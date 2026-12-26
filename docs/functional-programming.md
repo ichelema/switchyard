@@ -326,8 +326,8 @@ Ada
 | --- | --- |
 | `Maybe(5)` returned `5` | `Option.some?(5)` returns `Some(5)`. Read the value with `value_or`. |
 | `Maybe(user).name` returned `nil` for a nil name | `fmap` raises `ArgumentError` when its block returns `nil`. Use `map` as above. |
-| `Maybe(nil).name` returned `Null` | `None.name` returns `"None"`, the name of the variant. Call the methods of the value inside the block. |
-| `"a" + Maybe(nil)` returned `"a"` | An option doesn't convert to a string or an array. Use `value_or("")` or `value_or([])`. |
+| `Maybe(x).name` called `name` on `x`, or returned `Null` | An option answers with its own methods, such as `name`, `==`, `empty?` and `map`: `None.name` is `"None"` and `Option.some?([]).empty?` is `false`. A method that it doesn't have raises `NoMethodError`. Call the methods of the value inside the block. |
+| `"a" + Maybe(nil)` returned `"a"` | An option doesn't convert implicitly to a string or an array: this raises `TypeError`. Use `value_or("")` or `value_or([])`. Interpolation and `to_s` work, and give an empty string for `None`. |
 | `x.null?` and `x.some?` worked on every object | Use `none?` and `some?` on an option, or `x.nil?`. A plain `nil` answered `false` to `null?`. |
 | `Null.mimic(SomeClass)` | There is no replacement. |
 
