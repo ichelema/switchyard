@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [7.2.1] - 2026-12-26
+
 ### Changed
 - Switchyard no longer depends on `dry-inflector`: it includes the inflection rules it needs, copied from dry-inflector 1.3.1. `logger`, which ships with Ruby, is the only runtime dependency.
 - The installation with the HighSecurity trust policy no longer needs to install unsigned gems first.
