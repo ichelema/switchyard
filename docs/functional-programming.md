@@ -298,8 +298,8 @@ the removed `Maybe` and `Null`, see the next section.
 ## Move from Maybe and Null to Option
 
 Switchyard no longer includes `Maybe()`, `Null` or the `some?` and `null?`
-methods that `switchyard/functional/maybe` added to every object. Remove that
-`require` and wrap the value with `Option.some?`.
+methods on every object. Remove any `require` of `switchyard/functional/maybe`
+or `switchyard/functional/null`, and wrap the value with `Option.some?`.
 
 This example handles a missing user, a user without a name and Ada. The name
 can be nil too, so the block returns an option and the chain uses `map`.
