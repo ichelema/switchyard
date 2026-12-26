@@ -1,6 +1,6 @@
 ## [Unreleased]
 
-## 7.1.2 (2026-08-09)
+## [7.1.2] - 2026-08-09
 
 ### Added
 -  RuboCop plugins `rubocop-performance` and `rubocop-thread_safety`, with targeted excludes for the intentional class-level state; new development dependency `rubocop-thread_safety` (ICH-63) ( 2026-08-09 ) [ sphynx79]
@@ -9,7 +9,7 @@
 ### Changed
 -  README: added the project logo and replaced the flow screenshots with animated GIFs; removed the images no longer referenced ( 2026-08-09 ) [ sphynx79]
 
-## 7.1.1 (2026-08-03)
+## [7.1.1] - 2026-08-03
 
 ### Fixed
 -  Generazione YARD senza warning: le varianti create a runtime (`Result::Success`/`Failure`, `Option::None`) sono dichiarate via `@!parse` e compaiono nella documentazione con pagine proprie; corretti i link tra namespace ( 2026-08-03 ) [ sphynx79]
@@ -17,7 +17,7 @@
 ### Changed
 -  Tutti i commenti del sorgente sono ora in inglese, coerenti con la documentazione YARD; rimossi i commenti ridondanti e i riferimenti a documenti di audit non inclusi nel repo ( 2026-08-03 ) [ sphynx79]
 
-## 7.1.0 (2026-07-30)
+## [7.1.0] - 2026-07-30
 
 ### Added
 -  Documentazione YARD completa su tutta la libreria: 32 file, 100% di copertura, 178 metodi documentati con esempi, parametri e valori restituiti ( 2026-07-30 ) [ sphynx79]
@@ -27,7 +27,7 @@
 ### Removed
 -  Audit scripts (`audit/bench.rb`, `audit/verify_findings.rb`) — i finding sono già corretti e i benchmark obsoleti ( 2026-07-30 ) [ sphynx79]
 
-## 7.0.0 (2026-07-30)
+## [7.0.0] - 2026-07-30
 
 La gem viene rinominata da `functional-light-service` a `switchyard`; anche il
 repository GitHub passa da `sphynx79/functional-light-service` a
@@ -38,7 +38,7 @@ repository GitHub passa da `sphynx79/functional-light-service` a
 -  Rinominato il repository GitHub in `sphynx79/switchyard` ( 2026-07-30 ) [ sphynx79]
 
 
-## 6.2.0 (2026-07-18)
+## [6.2.0] - 2026-07-18
 
 Port selettivo delle feature di light-service upstream 0.14-0.21 (niente Rails
 support; solo aggiunte retro-compatibili).
@@ -57,14 +57,14 @@ support; solo aggiunte retro-compatibili).
 -  i18n non e' piu una dipendenza runtime: di default i simboli si risolvono col nuovo adapter built-in (LocalizationMap + Configuration.locale); l'adapter I18n trasloca in FunctionalLightService::I18n::LocalizationAdapter e viene selezionato solo se l'applicazione carica la gem i18n (upstream 0.19/0.20) ( 2026-07-18 ) [ sphynx79]
 
 
-## 6.1.0 (2026-07-03)
+## [6.1.0] - 2026-07-03
 
 ### Added
 -  Sequencer: do-notation per Result con in_sequence/get/let/and_then/observe/and_yield, portato dalla gem deterministic (MIT) e incluso nel Prelude ( 2026-07-03 ) [ sphynx79]
 
 
 
-## 6.0.0 (2026-07-03)
+## [6.0.0] - 2026-07-03
 
 Release maggiore guidata da un audit tecnico completo (vedi `AUDIT-functional-light-service.md`
 e la sezione "Upgrading to 6.0" del README). Richiede **Ruby >= 3.1** (testato fino a Ruby 4.0).
@@ -102,27 +102,27 @@ e la sezione "Upgrading to 6.0" del README). Richiede **Ruby >= 3.1** (testato f
 -  Kernel.eval in impl (sostituito da const_get); dead code (macro ctx di Action) ( 2026-07-03 ) [ sphynx79]
 
 
-## 0.5.4 (2026-07-03)
+## [0.5.4] - 2026-07-03
 ### Fixed
 -  Blocca rexml < 3.3 per compatibilita con simplecov-cobertura 2.1.0 (fix CI Codecov: Malformed XML No root element) ( 2026-07-03 ) [ sphynx79]
 
 
-## 0.5.3 (2026-07-03)
+## [0.5.3] - 2026-07-03
 ### Changed
 -  Aggiornato il badge Download Count da herokuapp (dismesso) a shields.io ( 2026-07-03 ) [ sphynx79]
 -  Riformattato il README: normalizzazione markdown e line-ending ( 2026-07-03 ) [ sphynx79]
 
 
-## 0.5.2 (2022-01-30)
+## [0.5.2] - 2022-01-30
 ### Fixed
 -  Risoltro problema codecov upload perche non avevo settato il token ( 2025-05-16 ) [ sphynx79]
 
 
-## 0.5.1 (2022-01-30)
+## [0.5.1] - 2022-01-30
 ### Removed
 -  Rimuove supporto Travis CI, migrazione completa a GitHub Actions ( 2025-05-16 ) [ sphynx79]
 
-## 0.5.0 (2022-01-30)
+## [0.5.0] - 2022-01-30
 ### GitHub
 -  Aggiunto variabile RUN_COVERAGE_REPORT per eseguire il coverage solo nelle azioni di github  ( 2022-01-30 ) [ sphynx79]
 
@@ -146,7 +146,7 @@ e la sezione "Upgrading to 6.0" del README). Richiede **Ruby >= 3.1** (testato f
 
 
 
-## 0.4.9 (2022-01-30)
+## [0.4.9] - 2022-01-30
 ### Added
 -  Agginyo altri test per #add_to_context e #add_aliases e inserito nel README l'utilizzo di add_to_context  ( 2022-01-30 ) [ sphynx79]
 
@@ -156,25 +156,25 @@ e la sezione "Upgrading to 6.0" del README). Richiede **Ruby >= 3.1** (testato f
 
 
 
-## 0.4.8 (2022-01-30)
+## [0.4.8] - 2022-01-30
 ### Added
 -  Aggiuhnto il supporto per add_to_context and add_aliases organizer methods  ( 2022-01-30 ) [ sphynx79]
 
 
 
-## 0.4.7 (2022-01-29)
+## [0.4.7] - 2022-01-29
 ### Fixed
 -  sistemato il problema di rspec che mi dava un errore su un test ho dovuto fissare rspec-mocks alla versione 3.10.2 la 3.10.3 mi dava problemi  ( 2022-01-29 ) [ sphynx79]
 
 
 
-## 0.4.6 (2022-01-29)
+## [0.4.6] - 2022-01-29
 ### Fixed
 -  sistemato problema github action non trovava i gemfile rinominati  ( 2022-01-29 ) [ sphynx79]
 
 
 
-## 0.4.5 (2022-01-29)
+## [0.4.5] - 2022-01-29
 ### Fixed
 -  corretto il problema di spec che non passava i test option_spec match  ( 2022-01-29 ) [ sphynx79]
 -   Aggiornato Appraisals per eseguire i test rspec e rubocop con diverse versione di i18n e dry_inflector  ( 2022-01-28 ) [ sphynx79]
@@ -182,136 +182,136 @@ e la sezione "Upgrading to 6.0" del README). Richiede **Ruby >= 3.1** (testato f
 
 
 
-## 0.4.4 (2022-01-27)
+## [0.4.4] - 2022-01-27
 ### Updated
 -  Aggiornato la versione è sistemato problema upload codeconv  ( 2022-01-27 ) [ sphynx79]
 
 
 
-## 0.4.3 (2022-01-27)
+## [0.4.3] - 2022-01-27
 ### Added
 -  Aggiunto lo stato di codecov nel file readme  ( 2022-01-27 ) [ sphynx79]
 
 
 
-## 0.4.2 (2022-01-27)
+## [0.4.2] - 2022-01-27
 ### Fixed
 -  sistemato il path dove codeconv cerca il file del coverage  ( 2022-01-27 ) [ sphynx79]
 
 
 
-## 0.4.1 (2022-01-27)
+## [0.4.1] - 2022-01-27
 ### Added
 -  aggiunto supporto per codecov.com  ( 2022-01-27 ) [ sphynx79]
 
 
 
-## 0.4.0 (2022-01-27)
+## [0.4.0] - 2022-01-27
 ### Aupdated
 -  Aggioranto il readme, invece di travis uso il simbolo di github actions per vedere se tutti i test hanno dato esito positivo (rubocop,rspec)  ( 2022-01-27 ) [ sphynx79]
 
 
 
-## 0.3.9 (2022-01-26)
+## [0.3.9] - 2022-01-26
 
 
-## 0.3.8 (2022-01-26)
+## [0.3.8] - 2022-01-26
 ### Added
 -  Aggiunto actions per fare i test in github  ( 2022-01-26 ) [ sphynx79]
 
 
 
-## 0.3.7 (2022-01-26)
+## [0.3.7] - 2022-01-26
 
 
-## 0.3.6 (2022-01-26)
+## [0.3.6] - 2022-01-26
 
 
-## 0.3.5 (2022-01-26)
+## [0.3.5] - 2022-01-26
 
 
-## 0.3.4 (2021-12-15)
+## [0.3.4] - 2021-12-15
 
 
-## 0.3.3 (2021-12-15)
+## [0.3.3] - 2021-12-15
 ### Fixed
 -  Corretto il problema di passare un hash per avere il dettaglio dell'errore quando fallisce  ( 2021-12-15 ) [ sphynx]
 
 
 
-## 0.3.2 (2020-07-17)
+## [0.3.2] - 2020-07-17
 ### Changed
 -  Ottimizzato performance di Deterministic [enum,result]  ( 2020-07-17 ) [ sphynx79]
 
 
 
-## 0.3.1 (2020-02-16)
+## [0.3.1] - 2020-02-16
 
 
-## 0.3.0 (2020-02-16)
+## [0.3.0] - 2020-02-16
 ### Removed
 -  Rimosso completamente activesupport  ( 2020-02-16 ) [ sphynx79]
 
 
 
-## 0.2.9.2 (2020-02-16)
+## [0.2.9.2] - 2020-02-16
 ### Removed
 -  Rimosso ActiveSupport::Deprecation per i warning di deprecation  ( 2020-02-16 ) [ sphynx79]
 
 
 
-## 0.2.9.1 (2020-02-16)
+## [0.2.9.1] - 2020-02-16
 ### Fixed
 -  Sto cercando di sistemate il problema di travis che da errore per activesupport  ( 2020-02-16 ) [ sphynx79]
 
 
 
-## 0.2.9 (2020-02-16)
+## [0.2.9] - 2020-02-16
 ### Fixed
 -  Travis va in errore aggiunt activesupport al mio gemfile  ( 2020-02-16 ) [ sphynx79]
 
 
 
-## 0.2.8 (2020-02-16)
+## [0.2.8] - 2020-02-16
 ### Removed
 -  rimosso supporto a activesupport 5  ( 2020-02-16 ) [ sphynx79]
 
 
 
-## 0.2.7 (2020-02-16)
+## [0.2.7] - 2020-02-16
 ### Fix
 -  Risolto problema travis bundle update  ( 2020-02-16 ) [ sphynx79]
 
 
 
-## 0.2.6 (2020-02-16)
+## [0.2.6] - 2020-02-16
 ### Fixed
 -  FiFix problem /dev/null windows, e corretto il bug sul metodo failure?  ( 2020-02-16 ) [ sphynx79]
 
 
 
-## 0.2.5 (2019-02-24)
+## [0.2.5] - 2019-02-24
 
 
-## 0.2.4 (2019-02-24)
+## [0.2.4] - 2019-02-24
 
 
-## 0.2.3 (2019-02-24)
+## [0.2.3] - 2019-02-24
 ### Added
 -  test for null and option  ( 2019-02-24 ) [ sphynx79]
 
 
 
-## 0.2.2 (2019-02-24)
+## [0.2.2] - 2019-02-24
 ### Added
 -  make readme + some fix  ( 2019-02-24 ) [ sphynx79]
 
 
 
-## 0.2.1 (2019-02-17)
+## [0.2.1] - 2019-02-17
 
 
-## 0.2.1 (2019-02-17)
+## [0.2.1] - 2019-02-17
 ### Fixed
 -  remove doble version in changelog  ( 2019-02-17 ) [ sphynx79]
 
@@ -323,10 +323,10 @@ e la sezione "Upgrading to 6.0" del README). Richiede **Ruby >= 3.1** (testato f
 
 
 
-## 0.2.0 (2019-02-17)
+## [0.2.0] - 2019-02-17
 ### Removed
 -  remove all orchestrator reference  ( 2019-02-17 ) [ sphynx79]
 
-## 0.1.0 (2019-02-17)
+## [0.1.0] - 2019-02-17
 ### Changed
 -  fork light-service gem and create first commmit  ( 2019-02-17 ) [ sphynx79]
