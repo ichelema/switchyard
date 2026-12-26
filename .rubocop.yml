@@ -11,6 +11,7 @@ AllCops:
     - 'bin/*'
     - 'switchyard.gemspec'
     - 'audit/**/*'
+    - 'site/templates/**/*'
   NewCops: enable
   SuggestExtensions: false
 
