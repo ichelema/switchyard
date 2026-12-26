@@ -110,7 +110,6 @@ ThreadSafety/ClassInstanceVariable:
     - 'lib/switchyard/configuration.rb'
     - 'lib/switchyard/deprecations.rb'
     - 'lib/switchyard/functional/enum.rb'
-    - 'lib/switchyard/functional/null.rb'
     - 'lib/switchyard/organizer.rb'
 
 ThreadSafety/ClassAndModuleAttributes:
