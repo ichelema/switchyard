@@ -2,14 +2,14 @@
 
 module Switchyard
   module Organizer
-    # Wraps a set of steps with a before / after callback action.
+    # Runs an action that triggers a set of steps through a callback.
     #
-    # The callback action receives the context and must call `yield` in
-    # between (middleware style). Supports up to two nested levels.
+    # The action is executed once and finds a callable under
+    # `ctx.callback`: each `ctx.callback.call(ctx)` runs the steps.
+    # Supports up to two nested levels.
     #
     # @example
-    #   with_callback(->(ctx, &blk) { TimeMeasure.measure(ctx, &blk) },
-    #                 [FetchData, TransformData])
+    #   with_callback(ReadRows, [ParseRow, SaveRow])
     #
     class WithCallback
       extend ScopedReducable
@@ -18,9 +18,9 @@ module Switchyard
       # restores any previous callback.
       #
       # @param organizer [Module] the owning organizer
-      # @param action [Class] an action (extending {Action}) that acts as
-      #   middleware
-      # @param steps [Array<Class, Proc>] actions wrapped by the callback
+      # @param action [Class] an action (extending {Action}) that calls
+      #   `ctx.callback`
+      # @param steps [Array<Class, Proc>] actions run by each callback call
       # @return [Proc] callable step
       def self.run(organizer, action, steps)
         ->(ctx) do
