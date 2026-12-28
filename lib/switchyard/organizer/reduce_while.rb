@@ -2,22 +2,22 @@
 
 module Switchyard
   module Organizer
-    # Repeats steps while a condition returns true (pre-condition loop).
+    # Runs steps in order, as long as a condition returns true.
     #
-    # The condition is checked **before** each iteration. Unlike
-    # {ReduceUntil}, a scoped reduce is **not** used, so the `skip_remaining`
-    # flag is reset manually around the loop body.
+    # The condition is checked **before** each step, and the list runs only
+    # once. Unlike {ReduceUntil}, a scoped reduce is **not** used, so the
+    # `skip_remaining` flag is reset manually around the steps.
     #
     # @example
-    #   reduce_while(->(ctx) { ctx[:balance] > 0 }, [DeductDues])
+    #   reduce_while(->(ctx) { !ctx[:reached] }, [SendEmail, SendSms, Phone])
     #
     class ReduceWhile
-      # Builds a loop that runs zero or more times.
+      # Builds a lambda that runs the steps until the condition is false.
       #
       # @param organizer [Module] the owning organizer
       # @param condition_block [Proc] receives the context, returns truthy
-      #   while the loop should continue
-      # @param steps [Array<Class, Proc>] actions to repeat
+      #   when the next step should run
+      # @param steps [Array<Class, Proc>] actions to execute
       # @return [Proc] callable step
       def self.run(organizer, condition_block, steps)
         ->(ctx) do

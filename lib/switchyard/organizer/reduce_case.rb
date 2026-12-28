@@ -5,8 +5,8 @@ module Switchyard
     # Dispatches execution based on a context value (pattern-match-style).
     #
     # Reads a key from the context, matches its value against a hash of
-    # cases, and executes the corresponding steps. A `:default` fallback
-    # is used when no case matches.
+    # cases, and executes the corresponding steps. The `:else` steps are
+    # used when no case matches.
     #
     # @example
     #   reduce_case(

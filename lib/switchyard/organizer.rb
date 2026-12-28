@@ -109,7 +109,7 @@ module Switchyard
       # @param condition_block [Proc] receives the context, returns truthy
       #   when steps should run
       # @param steps [Array<Class, Proc>] actions to execute
-      # @return [Array<ReduceIf>] wrapper steps
+      # @return [Proc] callable step
       def reduce_if(condition_block, steps)
         ReduceIf.run(self, condition_block, steps)
       end
@@ -127,7 +127,7 @@ module Switchyard
       #   for the `if_steps` branch
       # @param if_steps [Array<Class, Proc>] actions when condition is true
       # @param else_steps [Array<Class, Proc>] actions when condition is false
-      # @return [Array<ReduceIfElse>] wrapper steps
+      # @return [Proc] callable step
       def reduce_if_else(condition_block, if_steps, else_steps)
         ReduceIfElse.run(self, condition_block, if_steps, else_steps)
       end
@@ -142,43 +142,44 @@ module Switchyard
       # @param condition_block [Proc] receives the context, returns truthy
       #   when the loop should stop
       # @param steps [Array<Class, Proc>] actions to repeat
-      # @return [Array<ReduceUntil>] wrapper steps
+      # @return [Proc] callable step
       def reduce_until(condition_block, steps)
         ReduceUntil.run(self, condition_block, steps)
       end
 
-      # Dispatches execution based on a value in the context.
+      # Chooses the steps to run by a value in the context.
       #
-      # Each key in `args` is a value to match; the corresponding steps
-      # run when the dispatch key matches that value.
+      # The value is compared with `eql?`, so the string `"paid"` does not
+      # match the symbol `:paid`.
       #
       # @example
       #   reduce_case(
-      #     :on => :status,
-      #     "pending"  => [ValidatePayment],
-      #     "shipped"  => [NotifyCustomer],
-      #     :default   => [LogUnknownStatus]
+      #     :value => :status,
+      #     :when  => { "pending" => [ValidatePayment], "shipped" => [NotifyCustomer] },
+      #     :else  => [LogUnknownStatus]
       #   )
       #
-      # @param args [Hash] keyword arguments: `:on` specifies the context key
-      #   to read; remaining keys are values to match; use `:default` for
-      #   the fallback branch
-      # @return [Array<ReduceCase>] wrapper steps
+      # @param args [Hash] keyword arguments, all mandatory: `:value` is the
+      #   context key to read, `:when` maps each value to its steps, `:else`
+      #   lists the steps for any other value
+      # @return [Proc] callable step
+      # @raise [ArgumentError] if a keyword argument is missing
       def reduce_case(**args)
         ReduceCase.run(self, **args)
       end
 
-      # Repeats steps while a condition block returns `true`.
+      # Runs steps in order, as long as a condition block returns `true`.
       #
-      # The condition is evaluated **before** each iteration.
+      # The condition is evaluated **before** each step. The list runs only
+      # once: to repeat it, use {#reduce_until}.
       #
-      # @example
-      #   reduce_while(->(ctx) { ctx[:balance] > 0 }, [DeductDues])
+      # @example Stop at the first channel that reaches the customer
+      #   reduce_while(->(ctx) { !ctx[:reached] }, [SendEmail, SendSms, Phone])
       #
       # @param condition_block [Proc] receives the context, returns truthy
-      #   while the loop should continue
-      # @param steps [Array<Class, Proc>] actions to repeat
-      # @return [Array<ReduceWhile>] wrapper steps
+      #   when the next step should run
+      # @param steps [Array<Class, Proc>] actions to execute
+      # @return [Proc] callable step
       def reduce_while(condition_block, steps)
         ReduceWhile.run(self, condition_block, steps)
       end
@@ -194,7 +195,7 @@ module Switchyard
       #
       # @param collection_key [Symbol] context key holding an enumerable
       # @param steps [Array<Class, Proc>] actions to run per item
-      # @return [Array<Iterate>] wrapper steps
+      # @return [Proc] callable step
       def iterate(collection_key, steps)
         Iterate.run(self, collection_key, steps)
       end
@@ -208,7 +209,7 @@ module Switchyard
       #   block passed to the method is used
       # @yield alternative block form
       # @yieldparam ctx [Context]
-      # @return [Array<Execute>] wrapper step
+      # @return [Proc] callable step
       def execute(code_block = nil, &block)
         Execute.run(code_block || block)
       end
@@ -269,7 +270,7 @@ module Switchyard
       #   add_to_context :currency => "EUR", :locale => "it"
       #
       # @param args [Hash] key-value pairs to add
-      # @return [Array<Execute>] one wrapper step per pair
+      # @return [Array<Proc>] one callable step per pair
       def add_to_context(**args)
         args.map do |key, value|
           execute(->(ctx) do
@@ -285,7 +286,7 @@ module Switchyard
       #   add_aliases :email => :mail, :name => :full_name
       #
       # @param args [Hash{Symbol => Symbol}] maps original keys to alias names
-      # @return [Array<Execute>] a wrapper step
+      # @return [Proc] callable step
       def add_aliases(args)
         execute(->(ctx) { ctx.assign_aliases(ctx.aliases.merge(args)) })
       end
