@@ -30,6 +30,11 @@ system("yard", "doc", "--fail-on-warning", "--plugin", "galtzo",
     abort "#{page}: the link #{target} does not exist" unless File.exist?(target)
     %(href="#{REPOSITORY}/blob/#{ref}/#{target}#{anchor}")
   end
+  # On GitHub only a heading can make the tagline larger. Here it would be the first
+  # entry of the table of contents.
+  html.sub!(%r{<h3 align="center">(.*?)</h3>}m) do
+    %(<p align="center" style="font-size: 1.25em; font-weight: bold">#{Regexp.last_match(1)}</p>)
+  end
   html.scan(/<img[^>]* src="([^":?]+)"/).flatten.uniq.each do |image|
     FileUtils.mkdir_p(File.join("doc", File.dirname(image)))
     FileUtils.cp(image, File.join("doc", image))
