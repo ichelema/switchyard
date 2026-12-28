@@ -32,8 +32,8 @@ jobs:
           bundler-cache: true
       - run: bundle exec rubocop
 
-  # Verifica che i vincoli minimi delle dipendenze runtime dichiarati
-  # nel gemspec siano reali (sulla versione Ruby minima supportata)
+  # Checks that the minimum versions of the runtime dependencies declared
+  # in the gemspec really work (on the oldest supported Ruby)
   minimal-deps:
     runs-on: ubuntu-latest
     strategy:

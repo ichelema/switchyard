@@ -45,137 +45,137 @@
 ## [7.1.1] - 2026-08-03
 
 ### Fixed
--  Generazione YARD senza warning: le varianti create a runtime (`Result::Success`/`Failure`, `Option::None`) sono dichiarate via `@!parse` e compaiono nella documentazione con pagine proprie; corretti i link tra namespace ( 2026-08-03 ) [ sphynx79]
+-  YARD generates the documentation without warnings: the variants created at runtime (`Result::Success`/`Failure`, `Option::None`) are declared with `@!parse` and have their own pages in the documentation; fixed the links between namespaces ( 2026-08-03 ) [ sphynx79]
 
 ### Changed
--  Tutti i commenti del sorgente sono ora in inglese, coerenti con la documentazione YARD; rimossi i commenti ridondanti e i riferimenti a documenti di audit non inclusi nel repo ( 2026-08-03 ) [ sphynx79]
+-  All the comments in the source are now in English, like the YARD documentation; removed the redundant comments and the references to audit documents that are not in the repository ( 2026-08-03 ) [ sphynx79]
 
 ## [7.1.0] - 2026-07-30
 
 ### Added
--  Documentazione YARD completa su tutta la libreria: 32 file, 100% di copertura, 178 metodi documentati con esempi, parametri e valori restituiti ( 2026-07-30 ) [ sphynx79]
--  Generazione del sito documentale via `bundle exec rake yard` e preview con `bundle exec rake yard` ( 2026-07-30 ) [ sphynx79]
--  Dipendenza WEBrick per il server YARD su Ruby 4.0 ( 2026-07-30 ) [ sphynx79]
+-  Complete YARD documentation for the whole library: 32 files, 100% coverage, 178 methods documented with examples, parameters and return values ( 2026-07-30 ) [ sphynx79]
+-  Documentation site generated with `bundle exec rake yard` and previewed with `bundle exec rake yard` ( 2026-07-30 ) [ sphynx79]
+-  WEBrick dependency for the YARD server on Ruby 4.0 ( 2026-07-30 ) [ sphynx79]
 
 ### Removed
--  Audit scripts (`audit/bench.rb`, `audit/verify_findings.rb`) — i finding sono già corretti e i benchmark obsoleti ( 2026-07-30 ) [ sphynx79]
+-  Audit scripts (`audit/bench.rb`, `audit/verify_findings.rb`) — the findings are already fixed and the benchmarks are obsolete ( 2026-07-30 ) [ sphynx79]
 
 ## [7.0.0] - 2026-07-30
 
-La gem viene rinominata da `functional-light-service` a `switchyard`; anche il
-repository GitHub passa da `sphynx79/functional-light-service` a
-`sphynx79/switchyard`. Nessun cambiamento funzionale rispetto alla 6.2.0.
+The gem is renamed from `functional-light-service` to `switchyard`, and the
+GitHub repository moves from `sphynx79/functional-light-service` to
+`sphynx79/switchyard`. No functional changes since 6.2.0.
 
-### Migrazione alla 7.0
+### Migrating to 7.0
 
-- Nel `Gemfile`, sostituisci `functional-light-service` con `switchyard` ed esegui `bundle install`.
-- Aggiorna i percorsi di caricamento: `require "switchyard"` e, nei test, `require "switchyard/testing"`.
-- Sostituisci il namespace `FunctionalLightService` con `Switchyard`.
+- In the `Gemfile`, replace `functional-light-service` with `switchyard` and run `bundle install`.
+- Update the load paths: `require "switchyard"` and, in the tests, `require "switchyard/testing"`.
+- Replace the namespace `FunctionalLightService` with `Switchyard`.
 
 ### Changed
--  Rinominata la gem in `switchyard` (nome del pacchetto RubyGems, gemspec, require path, URL homepage) ( 2026-07-30 ) [ sphynx79]
--  Rinominato il repository GitHub in `sphynx79/switchyard` ( 2026-07-30 ) [ sphynx79]
+-  Renamed the gem to `switchyard` (RubyGems package name, gemspec, require path, homepage URL) ( 2026-07-30 ) [ sphynx79]
+-  Renamed the GitHub repository to `sphynx79/switchyard` ( 2026-07-30 ) [ sphynx79]
 
 
 ## [6.2.0] - 2026-07-18
 
-Port selettivo delle feature di light-service upstream 0.14-0.21 (niente Rails
-support; solo aggiunte retro-compatibili).
+Selective port of the features of upstream light-service 0.14-0.21 (no Rails
+support; only backward-compatible additions).
 
 ### Added
--  skip_all_remaining!: salta tutto il resto dell'organizer, scope annidati compresi; non viene resettato da reduce_if/iterate/ecc. (upstream 0.21) ( 2026-07-18 ) [ sphynx79]
--  reduce_while: macro dell'organizer che controlla la condizione prima di ogni step (upstream 0.21) ( 2026-07-18 ) [ sphynx79]
--  reduce_if_else: come reduce_if ma con ramo else (upstream 0.17) ( 2026-07-18 ) [ sphynx79]
--  reduce_case: dispatch sugli step in base a un valore del context, kwargs :value/:when/:else (upstream 0.18) ( 2026-07-18 ) [ sphynx79]
--  expects :key, default: valore-o-lambda per chiavi attese opzionali; kwarg diverso da :default solleva UnusableExpectKeyDefaultError (upstream 0.17) ( 2026-07-18 ) [ sphynx79]
--  execute accetta un blocco oltre alla lambda (upstream master) ( 2026-07-18 ) [ sphynx79]
--  :organized_by tra le chiavi riservate del KeyVerifier: errore piu chiaro in caso di collisione (upstream 0.14) ( 2026-07-18 ) [ sphynx79]
+-  skip_all_remaining!: skips the whole rest of the organizer, including nested scopes; reduce_if/iterate/etc. do not reset it (upstream 0.21) ( 2026-07-18 ) [ sphynx79]
+-  reduce_while: organizer macro that checks the condition before each step (upstream 0.21) ( 2026-07-18 ) [ sphynx79]
+-  reduce_if_else: like reduce_if, with an else branch (upstream 0.17) ( 2026-07-18 ) [ sphynx79]
+-  reduce_case: chooses the steps from a value of the context, kwargs :value/:when/:else (upstream 0.18) ( 2026-07-18 ) [ sphynx79]
+-  expects :key, default: value-or-lambda for optional expected keys; a kwarg other than :default raises UnusableExpectKeyDefaultError (upstream 0.17) ( 2026-07-18 ) [ sphynx79]
+-  execute accepts a block as well as a lambda (upstream master) ( 2026-07-18 ) [ sphynx79]
+-  :organized_by is now one of the reserved keys of KeyVerifier: clearer error in case of a collision (upstream 0.14) ( 2026-07-18 ) [ sphynx79]
 
 ### Changed
--  add_to_context registra anche gli accessor delle chiavi aggiunte (ctx.mia_chiave); chiavi che collidono con metodi del Context ora sollevano ReservedKeysInContextError invece di passare in silenzio (upstream 0.16) ( 2026-07-18 ) [ sphynx79]
--  i18n non e' piu una dipendenza runtime: di default i simboli si risolvono col nuovo adapter built-in (LocalizationMap + Configuration.locale); l'adapter I18n trasloca in FunctionalLightService::I18n::LocalizationAdapter e viene selezionato solo se l'applicazione carica la gem i18n (upstream 0.19/0.20) ( 2026-07-18 ) [ sphynx79]
+-  add_to_context also registers the accessors of the added keys (ctx.my_key); keys that collide with methods of Context now raise ReservedKeysInContextError instead of passing silently (upstream 0.16) ( 2026-07-18 ) [ sphynx79]
+-  i18n is no longer a runtime dependency: by default symbols are resolved by the new built-in adapter (LocalizationMap + Configuration.locale); the I18n adapter moves to FunctionalLightService::I18n::LocalizationAdapter and is selected only if the application loads the i18n gem (upstream 0.19/0.20) ( 2026-07-18 ) [ sphynx79]
 
 
 ## [6.1.0] - 2026-07-03
 
 ### Added
--  Sequencer: do-notation per Result con in_sequence/get/let/and_then/observe/and_yield, portato dalla gem deterministic (MIT) e incluso nel Prelude ( 2026-07-03 ) [ sphynx79]
+-  Sequencer: do-notation for Result with in_sequence/get/let/and_then/observe/and_yield, ported from the deterministic gem (MIT) and included in the Prelude ( 2026-07-03 ) [ sphynx79]
 
 
 
 ## [6.0.0] - 2026-07-03
 
-### Migrazione alla 6.0
+### Migrating to 6.0
 
-Richiede **Ruby >= 3.1** (testato fino a Ruby 4.0).
+Requires **Ruby >= 3.1** (tested up to Ruby 4.0).
 
-- Usa `fetch(:chiave, nil)` se vuoi `nil` per una chiave assente. Senza un valore predefinito, `fetch` genera `KeyError`.
-- Leggi e scrivi gli alias come nomi alternativi. `to_h` contiene solo le chiavi originali.
-- Rinomina le chiavi di `expects` e `promises` che coincidono con metodi di `Hash` o `Context`. Non usare `:_aliases`, `:_before_actions` e `:_after_actions`.
-- Usa `None` al posto di `Some(nil)` e cambia l'esito con `succeed!` o `fail!`, non con `outcome=`.
-- Crea un contesto per ogni chiamata. Non condividere un contesto attivo tra thread.
-- Nei blocchi annidati, `skip_remaining!` salta solo i passi restanti nel blocco corrente. Dentro `iterate` il ciclo prosegue con il prossimo elemento.
-- Sostituisci `Maybe` e `Null` con `Option`, `Result#>=` con `try` e `Result#<<` con `pipe`. Combina i valori in modo esplicito al posto di `Result#+` e `Option#+`. Per silenziare gli avvisi usa `Switchyard::Deprecations.silenced = true`.
+- Use `fetch(:key, nil)` if you want `nil` for a missing key. Without a default value, `fetch` raises `KeyError`.
+- Read and write aliases as alternative names. `to_h` contains only the original keys.
+- Rename the keys of `expects` and `promises` that match methods of `Hash` or `Context`. Do not use `:_aliases`, `:_before_actions` and `:_after_actions`.
+- Use `None` instead of `Some(nil)`, and change the outcome with `succeed!` or `fail!`, not with `outcome=`.
+- Create a context for each call. Do not share a live context between threads.
+- In nested blocks, `skip_remaining!` skips only the remaining steps of the current block. Inside `iterate`, the loop goes on with the next element.
+- Replace `Maybe` and `Null` with `Option`, `Result#>=` with `try` and `Result#<<` with `pipe`. Combine the values explicitly instead of using `Result#+` and `Option#+`. To silence the warnings, use `Switchyard::Deprecations.silenced = true`.
 
 ### Fixed
--  Gli hook before_actions/after_actions dichiarativi non vengono piu consumati dalla prima chiamata dell'organizer (bug critico + race condition in multi-thread) ( 2026-07-03 ) [ sphynx79]
--  La classe Action non trattiene piu l'ultimo context in una variabile di classe (race + memory retention) ( 2026-07-03 ) [ sphynx79]
--  Context#fetch rispetta il contratto di Hash#fetch: KeyError su chiave mancante, nessuna scrittura durante la lettura (BREAKING) ( 2026-07-03 ) [ sphynx79]
--  Alias simmetrici: lettura e scrittura risolvono entrambe verso la chiave originale; niente piu copie fisiche divergenti (BREAKING) ( 2026-07-03 ) [ sphynx79]
--  Rollback completo anche con la stessa action presente piu volte nella pipeline ( 2026-07-03 ) [ sphynx79]
--  fail! non muta piu l'hash di opzioni del chiamante ( 2026-07-03 ) [ sphynx79]
--  reset_skip_remaining! preserva l'outcome e il suo messaggio ( 2026-07-03 ) [ sphynx79]
--  Errore esplicito (ReservedKeysInContextError) quando una chiave expects/promises collide con un metodo esistente del Context (BREAKING) ( 2026-07-03 ) [ sphynx79]
--  Null: respond_to_missing? con la firma corretta; Some(nil) vietato (BREAKING); Context#outcome in sola lettura (BREAKING) ( 2026-07-03 ) [ sphynx79]
--  Spec compatibili con Ruby 3.1-3.4+ (formato Hash#inspect, messaggi NoMethodError, kwargs rspec-mocks) ( 2026-07-03 ) [ sphynx79]
+-  The declarative before_actions/after_actions hooks are no longer consumed by the first call of the organizer (critical bug + race condition with multiple threads) ( 2026-07-03 ) [ sphynx79]
+-  The Action class no longer keeps the last context in a class variable (race + memory retention) ( 2026-07-03 ) [ sphynx79]
+-  Context#fetch follows the contract of Hash#fetch: KeyError for a missing key, no writes while reading (BREAKING) ( 2026-07-03 ) [ sphynx79]
+-  Symmetric aliases: reads and writes both resolve to the original key; no more physical copies that diverge (BREAKING) ( 2026-07-03 ) [ sphynx79]
+-  Complete rollback even when the same action appears more than once in the pipeline ( 2026-07-03 ) [ sphynx79]
+-  fail! no longer mutates the options hash of the caller ( 2026-07-03 ) [ sphynx79]
+-  reset_skip_remaining! preserves the outcome and its message ( 2026-07-03 ) [ sphynx79]
+-  Explicit error (ReservedKeysInContextError) when an expects/promises key collides with an existing method of Context (BREAKING) ( 2026-07-03 ) [ sphynx79]
+-  Null: respond_to_missing? with the correct signature; Some(nil) is forbidden (BREAKING); Context#outcome is read-only (BREAKING) ( 2026-07-03 ) [ sphynx79]
+-  Specs compatible with Ruby 3.1-3.4+ (Hash#inspect format, NoMethodError messages, rspec-mocks kwargs) ( 2026-07-03 ) [ sphynx79]
 
 ### Added
--  Supporto al pattern matching nativo di Ruby (case/in) per Result/Option e tutti gli enum (deconstruct/deconstruct_keys) ( 2026-07-03 ) [ sphynx79]
--  Modulo Deprecations: warning non fatali, una volta per processo, silenziabili ( 2026-07-03 ) [ sphynx79]
--  Deprecati (funzionanti con warning): Maybe()/Null, Result#>=, Result#<<, Result#+, Option#+ ( 2026-07-03 ) [ sphynx79]
--  Audit tecnico completo con script di verifica e benchmark riproducibili in audit/ ( 2026-07-03 ) [ sphynx79]
+-  Support for the native pattern matching of Ruby (case/in) for Result/Option and all enums (deconstruct/deconstruct_keys) ( 2026-07-03 ) [ sphynx79]
+-  Deprecations module: non-fatal warnings, once per process, that can be silenced ( 2026-07-03 ) [ sphynx79]
+-  Deprecated (still working, with a warning): Maybe()/Null, Result#>=, Result#<<, Result#+, Option#+ ( 2026-07-03 ) [ sphynx79]
+-  Complete technical audit with verification scripts and reproducible benchmarks in audit/ ( 2026-07-03 ) [ sphynx79]
 
 ### Performance
--  Operazioni Option/Result con dispatch diretto: value_or da ~29k a ~7,1M i/s (~245x) ( 2026-07-03 ) [ sphynx79]
--  Motore match 3x piu veloce (Binding#receiver, exhaustiveness memoizzata, cache degli Struct dei guard) ( 2026-07-03 ) [ sphynx79]
--  Rimosso il deprecation shim VerifyCallMethodExists (~17us per ogni with, pagato anche per item in iterate) ( 2026-07-03 ) [ sphynx79]
--  Accessor del context via method_missing con whitelist (niente singleton class per istanza); iterate senza inflection per chiamata; handler around_each di default costante. Overhead end-to-end per call: da ~55us a ~21us ( 2026-07-03 ) [ sphynx79]
--  frozen_string_literal: true in tutta la lib ( 2026-07-03 ) [ sphynx79]
+-  Option/Result operations with direct dispatch: value_or from ~29k to ~7.1M i/s (~245x) ( 2026-07-03 ) [ sphynx79]
+-  match engine 3x faster (Binding#receiver, memoized exhaustiveness, cache of the guard Structs) ( 2026-07-03 ) [ sphynx79]
+-  Removed the VerifyCallMethodExists deprecation shim (~17us for each with, also paid for each item in iterate) ( 2026-07-03 ) [ sphynx79]
+-  Context accessors through method_missing with a whitelist (no singleton class per instance); iterate without inflection on each call; constant default around_each handler. End-to-end overhead per call: from ~55us to ~21us ( 2026-07-03 ) [ sphynx79]
+-  frozen_string_literal: true in the whole lib ( 2026-07-03 ) [ sphynx79]
 
 ### Changed
--  required_ruby_version >= 3.1; dev dependencies modernizzate (rspec 3.13, rubocop 1.75+, simplecov 0.22, solargraph 0.60); CI matrix Ruby 3.1/3.2/3.3/3.4/4.0 ( 2026-07-03 ) [ sphynx79]
--  README: sezione "Upgrading to 6.0", contratto di threading documentato, fix esempio fail_with_rollback! (residuo LightService::) ( 2026-07-03 ) [ sphynx79]
+-  required_ruby_version >= 3.1; updated dev dependencies (rspec 3.13, rubocop 1.75+, simplecov 0.22, solargraph 0.60); CI matrix Ruby 3.1/3.2/3.3/3.4/4.0 ( 2026-07-03 ) [ sphynx79]
+-  README: "Upgrading to 6.0" section, documented threading contract, fixed the fail_with_rollback! example (leftover LightService::) ( 2026-07-03 ) [ sphynx79]
 
 ### Removed
--  Kernel.eval in impl (sostituito da const_get); dead code (macro ctx di Action) ( 2026-07-03 ) [ sphynx79]
+-  Kernel.eval in impl (replaced by const_get); dead code (ctx macro of Action) ( 2026-07-03 ) [ sphynx79]
 
 
 ## [0.5.4] - 2026-07-03
 ### Fixed
--  Blocca rexml < 3.3 per compatibilita con simplecov-cobertura 2.1.0 (fix CI Codecov: Malformed XML No root element) ( 2026-07-03 ) [ sphynx79]
+-  Lock rexml < 3.3 for compatibility with simplecov-cobertura 2.1.0 (fixes the Codecov CI: Malformed XML No root element) ( 2026-07-03 ) [ sphynx79]
 
 
 ## [0.5.3] - 2026-07-03
 ### Changed
--  Aggiornato il badge Download Count da herokuapp (dismesso) a shields.io ( 2026-07-03 ) [ sphynx79]
--  Riformattato il README: normalizzazione markdown e line-ending ( 2026-07-03 ) [ sphynx79]
+-  Moved the Download Count badge from herokuapp (discontinued) to shields.io ( 2026-07-03 ) [ sphynx79]
+-  Reformatted the README: normalized markdown and line endings ( 2026-07-03 ) [ sphynx79]
 
 
 ## [0.5.2] - 2022-01-30
 ### Fixed
--  Risoltro problema codecov upload perche non avevo settato il token ( 2025-05-16 ) [ sphynx79]
+-  Fixed the codecov upload, which failed because the token was not set ( 2025-05-16 ) [ sphynx79]
 
 
 ## [0.5.1] - 2022-01-30
 ### Removed
--  Rimuove supporto Travis CI, migrazione completa a GitHub Actions ( 2025-05-16 ) [ sphynx79]
+-  Remove Travis CI support, complete migration to GitHub Actions ( 2025-05-16 ) [ sphynx79]
 
 ## [0.5.0] - 2022-01-30
 ### GitHub
--  Aggiunto variabile RUN_COVERAGE_REPORT per eseguire il coverage solo nelle azioni di github  ( 2022-01-30 ) [ sphynx79]
+-  Added the RUN_COVERAGE_REPORT variable to run the coverage only in GitHub Actions  ( 2022-01-30 ) [ sphynx79]
 
 ### Github
--  Aggiornato il sistema per fare l'upload del coverage in https://docs.codecov.com/ nelle action di github  ( 2022-01-30 ) [ sphynx79]
+-  Updated the upload of the coverage to https://docs.codecov.com/ in GitHub Actions  ( 2022-01-30 ) [ sphynx79]
 
 ### Test
 -  organized_by with TestReduceIf organizer  ( 2022-01-30 ) [ sphynx79]
@@ -183,7 +183,7 @@ Richiede **Ruby >= 3.1** (testato fino a Ruby 4.0).
 -  ensure that ctx.organized_by returns correct values  ( 2022-01-30 ) [ sphynx79]
 
 ### Style
--  sistemato per rubocop 2 allinemaenti parametri keyword  ( 2022-01-30 ) [ sphynx79]
+-  fixed 2 alignments of keyword parameters for rubocop  ( 2022-01-30 ) [ sphynx79]
 
 ### Doc
 -  update README with notes about organized_by re: rollback  ( 2022-01-30 ) [ sphynx79]
@@ -196,67 +196,67 @@ Richiede **Ruby >= 3.1** (testato fino a Ruby 4.0).
 
 ## [0.4.9] - 2022-01-30
 ### Added
--  Agginyo altri test per #add_to_context e #add_aliases e inserito nel README l'utilizzo di add_to_context  ( 2022-01-30 ) [ sphynx79]
+-  Added more tests for #add_to_context and #add_aliases, and the use of add_to_context to the README  ( 2022-01-30 ) [ sphynx79]
 
 ### Changed
--  migliorato spec per #add_aliases method  ( 2022-01-30 ) [ sphynx79]
--  migliorato la descrizione per spec add add_to_context method  ( 2022-01-30 ) [ sphynx79]
+-  improved the spec for the #add_aliases method  ( 2022-01-30 ) [ sphynx79]
+-  improved the description of the spec for the add_to_context method  ( 2022-01-30 ) [ sphynx79]
 
 
 
 ## [0.4.8] - 2022-01-30
 ### Added
--  Aggiuhnto il supporto per add_to_context and add_aliases organizer methods  ( 2022-01-30 ) [ sphynx79]
+-  Added support for the add_to_context and add_aliases organizer methods  ( 2022-01-30 ) [ sphynx79]
 
 
 
 ## [0.4.7] - 2022-01-29
 ### Fixed
--  sistemato il problema di rspec che mi dava un errore su un test ho dovuto fissare rspec-mocks alla versione 3.10.2 la 3.10.3 mi dava problemi  ( 2022-01-29 ) [ sphynx79]
+-  fixed an rspec error in a test: rspec-mocks is locked to version 3.10.2, because 3.10.3 caused problems  ( 2022-01-29 ) [ sphynx79]
 
 
 
 ## [0.4.6] - 2022-01-29
 ### Fixed
--  sistemato problema github action non trovava i gemfile rinominati  ( 2022-01-29 ) [ sphynx79]
+-  fixed the GitHub Action that did not find the renamed gemfiles  ( 2022-01-29 ) [ sphynx79]
 
 
 
 ## [0.4.5] - 2022-01-29
 ### Fixed
--  corretto il problema di spec che non passava i test option_spec match  ( 2022-01-29 ) [ sphynx79]
--   Aggiornato Appraisals per eseguire i test rspec e rubocop con diverse versione di i18n e dry_inflector  ( 2022-01-28 ) [ sphynx79]
+-  fixed the option_spec match tests, which did not pass  ( 2022-01-29 ) [ sphynx79]
+-   Updated Appraisals to run the rspec and rubocop tests with different versions of i18n and dry_inflector  ( 2022-01-28 ) [ sphynx79]
 -  Fix the spec description, order <=200 should not have free shipping  ( 2022-01-27 ) [ sphynx79]
 
 
 
 ## [0.4.4] - 2022-01-27
 ### Updated
--  Aggiornato la versione è sistemato problema upload codeconv  ( 2022-01-27 ) [ sphynx79]
+-  Updated the version and fixed the codecov upload  ( 2022-01-27 ) [ sphynx79]
 
 
 
 ## [0.4.3] - 2022-01-27
 ### Added
--  Aggiunto lo stato di codecov nel file readme  ( 2022-01-27 ) [ sphynx79]
+-  Added the codecov status to the readme file  ( 2022-01-27 ) [ sphynx79]
 
 
 
 ## [0.4.2] - 2022-01-27
 ### Fixed
--  sistemato il path dove codeconv cerca il file del coverage  ( 2022-01-27 ) [ sphynx79]
+-  fixed the path where codecov looks for the coverage file  ( 2022-01-27 ) [ sphynx79]
 
 
 
 ## [0.4.1] - 2022-01-27
 ### Added
--  aggiunto supporto per codecov.com  ( 2022-01-27 ) [ sphynx79]
+-  added support for codecov.com  ( 2022-01-27 ) [ sphynx79]
 
 
 
 ## [0.4.0] - 2022-01-27
-### Aupdated
--  Aggioranto il readme, invece di travis uso il simbolo di github actions per vedere se tutti i test hanno dato esito positivo (rubocop,rspec)  ( 2022-01-27 ) [ sphynx79]
+### Updated
+-  Updated the readme: the GitHub Actions badge replaces the Travis one to show whether all the tests passed (rubocop,rspec)  ( 2022-01-27 ) [ sphynx79]
 
 
 
@@ -265,7 +265,7 @@ Richiede **Ruby >= 3.1** (testato fino a Ruby 4.0).
 
 ## [0.3.8] - 2022-01-26
 ### Added
--  Aggiunto actions per fare i test in github  ( 2022-01-26 ) [ sphynx79]
+-  Added actions to run the tests on GitHub  ( 2022-01-26 ) [ sphynx79]
 
 
 
@@ -283,13 +283,13 @@ Richiede **Ruby >= 3.1** (testato fino a Ruby 4.0).
 
 ## [0.3.3] - 2021-12-15
 ### Fixed
--  Corretto il problema di passare un hash per avere il dettaglio dell'errore quando fallisce  ( 2021-12-15 ) [ sphynx]
+-  Fixed the problem of passing a hash to get the details of the error on failure  ( 2021-12-15 ) [ sphynx]
 
 
 
 ## [0.3.2] - 2020-07-17
 ### Changed
--  Ottimizzato performance di Deterministic [enum,result]  ( 2020-07-17 ) [ sphynx79]
+-  Improved the performance of Deterministic [enum,result]  ( 2020-07-17 ) [ sphynx79]
 
 
 
@@ -298,43 +298,43 @@ Richiede **Ruby >= 3.1** (testato fino a Ruby 4.0).
 
 ## [0.3.0] - 2020-02-16
 ### Removed
--  Rimosso completamente activesupport  ( 2020-02-16 ) [ sphynx79]
+-  Removed activesupport completely  ( 2020-02-16 ) [ sphynx79]
 
 
 
 ## [0.2.9.2] - 2020-02-16
 ### Removed
--  Rimosso ActiveSupport::Deprecation per i warning di deprecation  ( 2020-02-16 ) [ sphynx79]
+-  Removed ActiveSupport::Deprecation for the deprecation warnings  ( 2020-02-16 ) [ sphynx79]
 
 
 
 ## [0.2.9.1] - 2020-02-16
 ### Fixed
--  Sto cercando di sistemate il problema di travis che da errore per activesupport  ( 2020-02-16 ) [ sphynx79]
+-  Trying to fix the Travis error caused by activesupport  ( 2020-02-16 ) [ sphynx79]
 
 
 
 ## [0.2.9] - 2020-02-16
 ### Fixed
--  Travis va in errore aggiunt activesupport al mio gemfile  ( 2020-02-16 ) [ sphynx79]
+-  Travis fails: added activesupport to the gemfile  ( 2020-02-16 ) [ sphynx79]
 
 
 
 ## [0.2.8] - 2020-02-16
 ### Removed
--  rimosso supporto a activesupport 5  ( 2020-02-16 ) [ sphynx79]
+-  removed support for activesupport 5  ( 2020-02-16 ) [ sphynx79]
 
 
 
 ## [0.2.7] - 2020-02-16
 ### Fix
--  Risolto problema travis bundle update  ( 2020-02-16 ) [ sphynx79]
+-  Fixed the Travis bundle update problem  ( 2020-02-16 ) [ sphynx79]
 
 
 
 ## [0.2.6] - 2020-02-16
 ### Fixed
--  FiFix problem /dev/null windows, e corretto il bug sul metodo failure?  ( 2020-02-16 ) [ sphynx79]
+-  Fixed the /dev/null problem on Windows and the bug in the failure? method  ( 2020-02-16 ) [ sphynx79]
 
 
 
@@ -367,7 +367,7 @@ Richiede **Ruby >= 3.1** (testato fino a Ruby 4.0).
 -  remove all orchestrator reference  ( 2019-02-17 ) [ sphynx79]
 
 ### Changed
--  cambiato versione parto dalla 0.1.0  ( 2019-02-17 ) [ sphynx79]
+-  changed the version, starting from 0.1.0  ( 2019-02-17 ) [ sphynx79]
 
 
 

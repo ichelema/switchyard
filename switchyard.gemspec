@@ -17,12 +17,12 @@ Gem::Specification.new do |gem|
   gem.version       = Switchyard::VERSION
   gem.required_ruby_version = '>= 3.1.0'
 
-  # logger non e' piu una default gem da Ruby 3.5/4.0: senza questa
-  # dichiarazione `require 'logger'` fallisce sotto Bundler
+  # logger is no longer a default gem since Ruby 3.5/4.0: without this
+  # declaration `require 'logger'` fails under Bundler
   gem.add_runtime_dependency("logger", "~> 1.5")
 
-  # i18n e' opzionale a runtime: l'adapter I18n viene usato solo se
-  # l'applicazione ospite carica la gem (vedi Configuration)
+  # i18n is optional at runtime: the I18n adapter is used only if the
+  # host application loads the gem (see Configuration)
   gem.add_development_dependency("i18n", "~> 1.8", ">= 1.8.11")
   gem.add_development_dependency("rake", "~> 13.0")
   gem.add_development_dependency("rspec", "~> 3.13")

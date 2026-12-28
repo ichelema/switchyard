@@ -4,7 +4,7 @@ describe Switchyard::Result do
   include Switchyard::Prelude::Result
 
   it "can't call Result#new directly" do
-    # il formato del messaggio NoMethodError cambia tra le versioni di Ruby
+    # the format of the NoMethodError message differs between Ruby versions
     expect { described_class.new(1) }.to raise_error(NoMethodError, /private method [`']new'/)
   end
 

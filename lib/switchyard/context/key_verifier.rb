@@ -40,7 +40,7 @@ module Switchyard
       # @return [Array<Symbol>] missing keys
       def keys_not_found(keys)
         keys ||= context.keys
-        # context.key? risolve anche gli alias
+        # context.key? also resolves the aliases
         keys.reject { |key| context.key?(key) }
       end
 

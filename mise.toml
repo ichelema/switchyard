@@ -1,21 +1,21 @@
-# Ambiente di sviluppo di Switchyard.
+# Development environment of Switchyard.
 #
-# Ruby 3.4 e' la versione su cui la CI esegue RuboCop e la copertura, quindi
-# usarla in locale evita di vedere risultati diversi da quelli della pipeline.
-# La gem supporta da Ruby 3.1 in su: la matrice completa sta in
+# Ruby 3.4 is the version on which the CI runs RuboCop and the coverage, so
+# using it locally gives the same results as the pipeline.
+# The gem supports Ruby 3.1 and newer: the full matrix is in
 # .github/workflows/project-build.yml.
 
 [tools]
 ruby = "3.4"
 
 [tasks.check]
-description = "Suite completa: rspec + rubocop (task rake di default)"
+description = "Full suite: rspec + rubocop (default rake task)"
 run = "bundle exec rake"
 
 [tasks.spec]
-description = "Solo i test"
+description = "Only the tests"
 run = "bundle exec rspec spec"
 
 [tasks.rubocop]
-description = "Solo il linter"
+description = "Only the linter"
 run = "bundle exec rubocop"

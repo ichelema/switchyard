@@ -36,7 +36,7 @@ describe "deprecation warnings" do
     it "warns once per process" do
       expect { Success(1) << ->(_v) {} }
         .to output(/Result#<< is deprecated/).to_stderr
-      # warn-once: la seconda invocazione non emette nulla
+      # warn-once: the second call prints nothing
       expect { Success(1) << ->(_v) {} }.not_to output.to_stderr
     end
 

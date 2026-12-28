@@ -215,8 +215,8 @@ module Switchyard
       end
 
       def missing_expected_keys(context)
-        # context.key? risolve anche gli alias: `expected_keys - context.keys`
-        # (upstream) darebbe falsi mancanti sulle chiavi aliasate
+        # context.key? also resolves the aliases: `expected_keys - context.keys`
+        # (upstream) would report the aliased keys as missing
         expected_keys.reject { |key| context.key?(key) }
       end
 

@@ -82,7 +82,7 @@ describe "Pref" do
     b = Booking.new(1)
     actual = b.validate(1) >> b.req(2) >> b.find >> b.render(:html)
 
-    # il formato di Hash#to_s cambia tra Ruby 3.3 e 3.4: costruiamo l'atteso dinamicamente
+    # the format of Hash#to_s differs between Ruby 3.3 and 3.4: build the expected text at runtime
     rendered_params = { :id => 3 }
     expected = Switchyard::Result::Success.new("rendered in html: #{rendered_params}")
     expect(actual).to eq expected

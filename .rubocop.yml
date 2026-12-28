@@ -87,18 +87,18 @@ Lint/EmptyClass:
   Exclude:
     - 'spec/**/*.rb'
 
-# I cop nuovi sono abilitati automaticamente da NewCops: enable
+# NewCops: enable turns on the new cops automatically
 
-# Template method (throw_error_predicate) e simili: nomi storici dell'API interna
+# Template methods such as throw_error_predicate: historical names of the internal API
 Naming/PredicateMethod:
   Enabled: false
 
-# La gem definisce deliberatamente classi correlate nello stesso file
-# (Result + Prelude, i verifier delle chiavi, i test double)
+# The gem defines related classes in the same file on purpose
+# (Result + Prelude, the key verifiers, the test doubles)
 Style/OneClassPerFile:
   Enabled: false
 
-# Nelle spec l'include a top-level e' prassi
+# In the specs a top-level include is common practice
 Style/MixinUsage:
   Exclude:
     - 'spec/**/*.rb'
