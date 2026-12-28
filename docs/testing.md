@@ -7,50 +7,51 @@ hard to reproduce by hand.
 
 ## Test the workflow and one action
 
-Save the [usage example](../README.md#usage) as `welcome.rb` and keep the
-three class definitions and the `require` line. Leave out the loop that prints
-the results. With RSpec installed, save the following as `welcome_spec.rb`
-in the same directory:
+Save the [usage example](../README.md#usage) as `login.rb` and keep the
+`require` lines, `USERS` and the three class definitions. Leave out the loop
+that prints the results and the line after it. With RSpec installed, save the
+following as `login_spec.rb` in the same directory:
 
 ```ruby
-require_relative "welcome"
+require_relative "login"
 require "switchyard/testing"
 
-RSpec.describe Welcome do
-  it "greets the user by their trimmed name" do
-    result = Welcome.call(name: " Ada ")
+RSpec.describe Login do
+  it "greets the user by nickname" do
+    result = Login.call('{"name": "Ada", "password": "engine"}')
     expect(result).to be_success
-    expect(result.greeting).to eq("Hello, Ada!")
+    expect(result.greeting).to eq("Welcome, Countess!")
   end
 
-  it "does not produce a greeting for a blank name" do
-    result = Welcome.call(name: "  ")
+  it "does not produce a greeting for a wrong password" do
+    result = Login.call('{"name": "Ada", "password": "x"}')
     expect(result).to be_failure
-    expect(result.message).to eq("Name is required")
+    expect(result.message).to eq("Wrong password")
     expect(result).not_to have_key(:greeting)
   end
 end
 
 RSpec.describe Greet do
   it "accepts a prepared input directly" do
-    expect(Greet.execute(clean_name: "Ada").greeting).to eq("Hello, Ada!")
+    user = { name: "Alan", nickname: nil }
+    expect(Greet.execute(user: user).greeting).to eq("Welcome, Alan!")
   end
 
-  it "uses the output of NormalizeName" do
+  it "uses the output of Authenticate" do
     context = Switchyard::Testing::ContextFactory
-      .make_from(Welcome)
+      .make_from(Login)
       .for(Greet)
-      .with(name: " Ada ")
+      .with('{"name": "Ada", "password": "engine"}')
 
-    expect(context.clean_name).to eq("Ada")
+    expect(context.user[:name]).to eq("Ada")
     expect(context).not_to have_key(:greeting)
-    expect(Greet.execute(context).greeting).to eq("Hello, Ada!")
+    expect(Greet.execute(context).greeting).to eq("Welcome, Countess!")
   end
 end
 ```
 
 ```bash
-rspec welcome_spec.rb
+rspec login_spec.rb
 ```
 
 ## How ContextFactory works

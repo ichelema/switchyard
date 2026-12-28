@@ -34,6 +34,15 @@ sides at once:
 - **Controlled short-circuiting** — stop on failure, or skip the remaining actions while the result stays successful.
 - **Recoverable workflows** — rollback handlers undo completed work when a later action fails.
 
+| Inside an action | LightService | Switchyard |
+| --- | --- | --- |
+| Stop the workflow with a message | ✓ | ✓ |
+| Errors as values: `Result`, chained with `>>` | | ✓ |
+| Exceptions turned into values: `try!` | | ✓ |
+| Missing values without `nil`: `Option` | | ✓ |
+| Pattern matching on results and custom enums | | ✓ |
+| Steps that use earlier results by name: `in_sequence` | | ✓ |
+
 ## Features
 
 - Runs a workflow as small actions, in the order the organizer lists them, on a shared context.
@@ -80,57 +89,100 @@ require "switchyard"
 
 ## Usage
 
-Save this as `welcome.rb`:
+Save this as `login.rb`:
 
 ```ruby
+require "json"
 require "switchyard"
 
-class NormalizeName
+# A real application stores password hashes.
+USERS = {
+  "ada" => { :name => "Ada", :password => "engine", :nickname => "Countess" },
+  "alan" => { :name => "Alan", :password => "enigma", :nickname => nil }
+}.freeze
+
+# The workflow: which steps run, in which order.
+class Login
+  extend Switchyard::Organizer
+
+  def self.call(request)
+    with(:request => request).reduce(Authenticate, Greet)
+  end
+end
+
+# The logic: a chain that stops at the first Failure.
+class Authenticate
   extend Switchyard::Action
-  expects :name
-  promises :clean_name
+  expects :request
+  promises :user
 
   executed do |ctx|
-    name = ctx.name.strip
-    ctx.fail_and_return!("Name is required") if name.empty?
-    ctx.clean_name = name
+    case parse(ctx.request) >> method(:complete) >> method(:find) >> method(:check)
+    in Switchyard::Result::Success[user] then ctx.user = user
+    in Switchyard::Result::Failure[error] then ctx.fail!(error)
+    end
+  end
+
+  def self.parse(json)
+    try! { JSON.parse(json, :symbolize_names => true) }.map_err { Failure("Not a JSON request") }
+  end
+
+  def self.complete(login)
+    missing = %i[name password].find { |key| login[key].to_s.empty? }
+    missing ? Failure("The #{missing} is missing") : Success(login)
+  end
+
+  def self.find(login)
+    user = USERS[login[:name].downcase]
+    user ? Success([user, login[:password]]) : Failure("Unknown user: #{login[:name]}")
+  end
+
+  def self.check((user, password))
+    user[:password] == password ? Success(user) : Failure("Wrong password")
   end
 end
 
 class Greet
   extend Switchyard::Action
-  expects :clean_name
+  expects :user
   promises :greeting
 
   executed do |ctx|
-    ctx.greeting = "Hello, #{ctx.clean_name}!"
+    nickname = Switchyard::Option.some?(ctx.user[:nickname]) # Some or None, never nil
+    ctx.greeting = "Welcome, #{nickname.value_or(ctx.user[:name])}!"
   end
 end
 
-class Welcome
-  extend Switchyard::Organizer
-
-  def self.call(name:)
-    with(name:).reduce(NormalizeName, Greet)
-  end
+[
+  '{"name": "Ada", "password": "engine"}',
+  '{"name": "Alan", "password": "enigma"}',
+  "name=Ada",
+  '{"name": "Ada"}',
+  '{"name": "Bob", "password": "x"}',
+  '{"name": "Ada", "password": "x"}'
+].each do |request|
+  ctx = Login.call(request)
+  puts ctx.success? ? ctx.greeting : ctx.message
 end
 
-[" Ada ", "  "].each do |name|
-  result = Welcome.call(name:)
-  puts result.success? ? result.greeting : result.message
-end
+p Authenticate.complete(:name => "Ada") # each step is a function you can test alone
 ```
 
 ```sh
-ruby welcome.rb
+ruby login.rb
 ```
 
 ```text
-Hello, Ada!
-Name is required
+Welcome, Countess!
+Welcome, Alan!
+Not a JSON request
+The password is missing
+Unknown user: Bob
+Wrong password
+Failure("The password is missing")
 ```
 
-The second call stops in `NormalizeName`. `Greet` never runs.
+The last four requests stop in `Authenticate`. `Greet` never runs.
 The same rule applies to longer workflows:
 
 ![Actions 1 and 2 succeed, action 3 fails, and action 4 is skipped.](resources/execution-flow-failed.gif)
