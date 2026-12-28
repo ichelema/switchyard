@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Changed
+- An organizer no longer prepares the log when neither the organizer nor the application has set a logger. A workflow of three small actions takes about 15% less time.
+
 ### Fixed
 - With `Switchyard::Configuration.logger = nil`, a missing or a reserved key raises its own error, such as `ExpectedKeysNotInContextError`. Before, it raised `NoMethodError`.
 

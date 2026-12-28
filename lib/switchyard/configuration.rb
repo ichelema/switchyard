@@ -17,7 +17,7 @@ module Switchyard
     class << self
       # Sets the logger used across all organizers and actions.
       #
-      # @param value [Logger] a logger instance
+      # @param value [Logger, nil] a logger instance, or `nil` for no log
       attr_writer :logger
 
       # Sets the localisation adapter for success/failure messages.
@@ -34,10 +34,18 @@ module Switchyard
       #
       # Defaults to a `Logger` writing to `nil` at `WARN` level.
       #
-      # @return [Logger]
+      # @return [Logger, nil]
       def logger
-        @logger = _default_logger unless instance_variable_defined?(:@logger)
-        @logger
+        instance_variable_defined?(:@logger) ? @logger : default_logger
+      end
+
+      # Returns the logger in use until the application sets one. It writes
+      # nowhere, so the organizers don't prepare a log for it.
+      #
+      # @api private
+      # @return [Logger]
+      def default_logger
+        @default_logger ||= Logger.new(nil).tap { |logger| logger.level = Logger::WARN }
       end
 
       # Returns the current localisation adapter.
@@ -62,18 +70,6 @@ module Switchyard
       # @return [Symbol] defaults to `:en`
       def locale
         @locale ||= :en
-      end
-
-      private
-
-      # Builds the default logger (writes nowhere, WARN level).
-      #
-      # @api private
-      # @return [Logger]
-      def _default_logger
-        logger = Logger.new(nil)
-        logger.level = Logger::WARN
-        logger
       end
     end
   end

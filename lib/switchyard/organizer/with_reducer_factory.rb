@@ -6,8 +6,8 @@ module Switchyard
     # {WithReducerLogDecorator} when a logger is configured.
     #
     class WithReducerFactory
-      # Creates a reducer, decorating it with logging if a logger is
-      # available.
+      # Creates a reducer, decorating it with logging if the organizer or the
+      # application has set a logger.
       #
       # @param monitored_organizer [Module] the owning organizer class
       # @return [WithReducer, WithReducerLogDecorator]
@@ -15,7 +15,7 @@ module Switchyard
         logger = monitored_organizer.logger || Switchyard::Configuration.logger
         decorated = WithReducer.new(monitored_organizer)
 
-        return decorated if logger.nil?
+        return decorated if logger.nil? || logger.equal?(Configuration.default_logger)
 
         WithReducerLogDecorator.new(
           monitored_organizer,
