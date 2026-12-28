@@ -1,9 +1,15 @@
 # Testing
 
-Start with the organizer's public interface. Check both the values it returns
-and the work it should skip on failure. For an isolated action, pass a hash
-to `execute`. Use `ContextFactory` when earlier steps produce input that's
-hard to reproduce by hand.
+You should test your workflow from the outside: invoke the organizer's `call`
+method, and check both the values it returns and the work it should skip on
+failure. For a single action, pass a hash to `execute`.
+
+However, as workflows grow more complex, building a realistic
+`Switchyard::Context` for one action can become painful. Factory objects help,
+but the data you assemble by hand may still differ from what earlier actions
+really produce—especially in ETL pipelines, where each step changes the context.
+This is where `ContextFactory` can be helpful: it runs the earlier actions for
+you, and gives you a realistic context ready to go.
 
 ## Test the workflow and one action
 
@@ -69,7 +75,7 @@ the [ContextFactory specs](../spec/acceptance/testing/context_factory_spec.rb).
 
 ## Test an import without writing to the order
 
-Save the [four actions and organizer](organizers.md#import-an-order-line) in
+Save the [four actions and organizer](02-organizers.md#import-an-order-line) in
 `import_line.rb`. Put this spec beside it as `import_line_spec.rb`. The first
 example checks what reaches the final action before it changes the array.
 The second checks the whole workflow: a missing price must leave an existing
@@ -113,26 +119,3 @@ rspec import_line_spec.rb
 To exercise the no-write guarantee, use the organizer rather than the factory
 for the failure case. The factory would stop before the write even if the
 workflow accidentally accepted an unknown product.
-
-## Working on Switchyard
-
-From a checkout of the gem, install the development dependencies and run the
-project checks. The default Rake task runs RSpec and RuboCop.
-
-```bash
-bundle install
-bundle exec rake
-```
-
-For tests alone, run:
-
-```bash
-bundle exec rspec spec
-```
-
-To generate the API reference locally, run the YARD task and open
-`doc/index.html`. The generated reference is separate from these guides.
-
-```bash
-bundle exec rake yard
-```

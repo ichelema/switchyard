@@ -3,7 +3,7 @@
 ## [7.2.2] - 2026-12-27
 
 ### Removed
-- `Null`, `Maybe()` and the `null?` and `some?` methods on every object, deprecated since 6.0.0 (ICH-849). Use `Switchyard::Option`: `Option.some?(value)` instead of `Maybe(value)`, `none?` instead of `null?`, and `value_or` to read the value with a default. `Option` isn't a drop-in replacement: the section "Move from Maybe and Null to Option" of `docs/functional-programming.md` lists the differences.
+- `Null`, `Maybe()` and the `null?` and `some?` methods on every object, deprecated since 6.0.0 (ICH-849). Use `Switchyard::Option`: `Option.some?(value)` instead of `Maybe(value)`, `none?` instead of `null?`, and `value_or` to read the value with a default. `Option` isn't a drop-in replacement: the section [Move from Maybe and Null to Option](https://github.com/ichelema/switchyard/blob/v7.2.2/docs/functional-programming.md#move-from-maybe-and-null-to-option) of the 7.2.2 guide lists the differences.
 - The files `switchyard/functional/maybe` and `switchyard/functional/null`. Remove their `require` from your code.
 - `require "switchyard"` no longer defines a global `Null` class, so your application can define its own.
 

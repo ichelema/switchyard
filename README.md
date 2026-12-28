@@ -256,12 +256,12 @@ The API documentation of the last release is at [ichelema.github.io/switchyard](
 
 The guides show how to use each part of the gem:
 
-- [Actions](docs/actions.md) — run one step, declare keys and supply defaults.
-- [Organizers](docs/organizers.md) — compose steps, branch, iterate and use hooks.
-- [Error handling](docs/error-handling.md) — stop, skip or roll back a workflow.
-- [Functional programming](docs/functional-programming.md) — chain results, match patterns and handle missing values.
-- [Configuration](docs/configuration.md) — log actions and translate messages.
-- [Testing](docs/testing.md) — test a workflow or build a context for one action.
+- [Actions](docs/01-actions.md) — run one step, declare keys and supply defaults.
+- [Organizers](docs/02-organizers.md) — compose steps, branch, iterate and use hooks.
+- [Error handling](docs/05-error-handling.md) — stop, skip or roll back a workflow.
+- [Functional programming](docs/06-functional-programming.md) — chain results, match patterns and handle missing values.
+- [Configuration](docs/08-configuration.md) — log actions and translate messages.
+- [Testing](docs/07-testing.md) — test a workflow or build a context for one action.
 
 Upgrading from `functional-light-service`? See the [7.0 migration notes](CHANGELOG.md#700---2026-07-30).
 
