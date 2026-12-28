@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [ main, master, develop ]
 
+# A new push replaces the run of the previous one
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ${{ matrix.os }}-latest
@@ -14,6 +19,12 @@ jobs:
       matrix:
         os: [ubuntu, macos, windows]
         ruby: ['3.1', '3.2', '3.3', '3.4', '4.0']
+        # GitHub often has no free macOS runner and cancels the job: there, only
+        # the oldest and the newest Ruby
+        exclude:
+          - { os: macos, ruby: '3.2' }
+          - { os: macos, ruby: '3.3' }
+          - { os: macos, ruby: '3.4' }
     steps:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
