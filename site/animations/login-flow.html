@@ -1,0 +1,191 @@
+<!doctype html>
+<!--
+  Source of resources/login-flow.gif, the animation of the README.
+  Each frame is a state of this page: login-flow.html#0, #1, and so on.
+  render.rb takes the pictures and joins them.
+-->
+<html lang="en">
+<meta charset="utf-8">
+<title>Login flow</title>
+<style>
+  @font-face {
+    font-family: "Space Grotesk";
+    src: url("https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@5.2.10/latin-500-normal.woff2") format("woff2");
+    font-weight: 500;
+  }
+  @font-face {
+    font-family: "Space Grotesk";
+    src: url("https://cdn.jsdelivr.net/fontsource/fonts/space-grotesk@5.2.10/latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono@5.2.8/latin-400-normal.woff2") format("woff2");
+  }
+
+  :root { --bg: #222831; --card: #262c34; --gold: #b7a285; --red: #d08c7c; --text: #eeeeee; --dim: #7d828a; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1596px; height: 757px; overflow: hidden; position: relative; color: var(--text);
+    background: radial-gradient(circle, #3a4049 1.2px, transparent 1.6px) 0 0 / 48.7px 48.7px var(--bg);
+    font-family: "Space Grotesk", sans-serif;
+  }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  body > * { position: absolute; }
+
+  header { left: 86px; right: 86px; top: 58px; display: flex; align-items: center; gap: 28px; color: var(--gold); letter-spacing: 3px; font-size: 17px; }
+  header::before, header::after { content: ""; flex: 1; height: 1px; background: #454a52; }
+
+  #organizer { left: 120px; top: 218px; width: 440px; height: 320px; padding: 36px; border-radius: 18px; background: var(--card); border: 1.5px solid #3d434c; }
+  #organizer.on { border-color: #6f675b; }
+  #organizer small { color: var(--dim); letter-spacing: 3px; font-size: 16px; }
+  #organizer h1 { font-size: 27px; font-weight: 500; margin: 12px 0 20px; }
+  #organizer hr { width: 46px; border: 0; border-top: 2px solid var(--gold); margin-bottom: 20px; }
+  #organizer p { color: #c3c6cb; font-size: 20px; line-height: 30px; }
+  #organizer code { display: block; margin-top: 20px; color: var(--gold); font-size: 16px; }
+
+  #organizer code b { font-weight: 400; }
+  #organizer code span { display: block; margin-bottom: 4px; color: var(--dim); }
+
+  svg { left: 0; top: 0; }
+  svg path { fill: none; stroke: #454a52; stroke-width: 1.5; }
+  svg path.on { stroke: #8c7f6b; stroke-width: 2; }
+
+  .node { width: 64px; height: 64px; left: 688px; border-radius: 50%; border: 1.5px solid #454a52; background: var(--bg); color: #5b616a; font-size: 24px; display: grid; place-items: center; }
+  .node.on { border-color: #8c7f6b; background: #35383b; color: var(--gold); }
+  .node.bad { border-color: var(--red); background: #4a3c40; color: var(--red); }
+
+  .action { left: 784px; font-size: 24px; font-weight: 500; color: #a4a8ae; }
+  .action.on { color: var(--text); }
+  .action small { display: block; font-weight: 400; margin-top: 5px; font-size: 17px; color: #5b616a; }
+  .action.on small { color: var(--gold); }
+  .action.bad small { color: var(--red); }
+
+  #chain { left: 784px; top: 220px; width: 692px; height: 268px; border-radius: 18px; background: var(--card); border: 1.5px solid #3d434c; padding: 14px 0; }
+  .step { display: flex; align-items: center; height: 60px; padding: 0 22px 0 26px; font-size: 19px; color: #5b616a; }
+  .step b { font-weight: 400; width: 206px; }
+  .step i { font-style: normal; font-size: 18px; flex: 1; font-family: "Space Grotesk", sans-serif; }
+  .step.on b { color: var(--text); }
+  .step.on i { color: #a4a8ae; }
+
+  .pill { border: 1.5px solid #454a52; border-radius: 22px; padding: 8px 20px; font-size: 16px; letter-spacing: 1px; color: #5b616a; }
+  .pill.ok { color: var(--gold); border-color: #6f675b; background: #35383b; }
+  .pill.bad { color: var(--red); border-color: #96695f; background: #4a3c40; }
+  .pill.run { border-color: transparent; color: var(--gold); }
+  .pill:empty { visibility: hidden; }
+  body > .pill { left: auto; right: 120px; }
+
+  .result { left: 784px; font-size: 19px; color: var(--gold); }
+  .result.bad { color: var(--red); }
+  footer b { font-weight: 400; }
+  footer { left: 0; right: 0; top: 698px; text-align: center; font-size: 18px; color: var(--dim); }
+  footer span { color: var(--gold); }
+  footer.bad span { color: var(--red); }
+  .hidden { visibility: hidden; }
+</style>
+
+<header class="mono">LOGIN — ONE CHAIN, TWO OUTCOMES</header>
+
+<section id="organizer">
+  <small class="mono">ORGANIZER</small>
+  <h1>Login</h1>
+  <hr>
+  <p>Runs each action in order and halts at the first failure.</p>
+  <code class="mono"><span>request</span><b id="request"></b></code>
+</section>
+
+<svg width="1596" height="757">
+  <path id="to-greet" d="M560 378 H606 Q624 378 624 396 V586 Q624 604 642 604 H688"/>
+  <path id="to-authenticate" d="M560 378 H606 Q624 378 624 360 V188 Q624 170 642 170 H688"/>
+  <path id="between" d="M720 202 V572" stroke-dasharray="4 5"/>
+  <circle cx="560" cy="378" r="4.5" fill="#b7a285"/>
+</svg>
+
+<div class="node mono" id="node-1" style="top: 138px">1</div>
+<div class="action" id="action-1" style="top: 138px">Authenticate<small class="mono"></small></div>
+<div class="pill mono" id="pill-1" style="top: 148px"></div>
+
+<section id="chain" class="mono">
+  <div class="step"><b>parse</b><i>read the JSON</i><span class="pill"></span></div>
+  <div class="step"><b>&gt;&gt; complete</b><i>name and password are there</i><span class="pill"></span></div>
+  <div class="step"><b>&gt;&gt; find</b><i>look up the user</i><span class="pill"></span></div>
+  <div class="step"><b>&gt;&gt; check</b><i>compare the password</i><span class="pill"></span></div>
+</section>
+<div class="result mono" id="result-1" style="top: 506px"></div>
+
+<div class="node mono" id="node-2" style="top: 572px">2</div>
+<div class="action" id="action-2" style="top: 572px">Greet<small class="mono"></small></div>
+<div class="pill mono" id="pill-2" style="top: 582px"></div>
+<div class="result mono" id="result-2" style="top: 648px"></div>
+
+<footer class="mono"><span>●</span>&nbsp; <b id="note"></b></footer>
+
+<script>
+  const BOB = {
+    request: '{"name": "Bob", "password": "x"}',
+    results: ['ctx.fail!("Unknown user: Bob")', ""],
+    note: "a Failure stops the chain · ctx.fail! stops the workflow · Greet never runs",
+  };
+  const ADA = {
+    request: '{"name": "Ada", "password": "engine"}',
+    results: ["ctx.user = user", 'ctx.greeting = "Welcome, Countess!"'],
+    note: "each Success starts the next step · the workflow goes on · Greet runs",
+  };
+  // steps: the state of parse, complete, find and check. first and second: the state of the
+  // two actions. seconds: how long the frame stays.
+  const last = { ...ADA, steps: ["ok", "ok", "ok", "ok"], first: "ok", second: "ok", seconds: 3.5 };
+  const FRAMES = [
+    { ...last, seconds: 1 }, // the picture that is shown where animations are off
+    { ...BOB, steps: ["", "", "", ""], first: "", second: "", seconds: 1 },
+    { ...BOB, steps: ["run", "", "", ""], first: "run", second: "", seconds: 0.8 },
+    { ...BOB, steps: ["ok", "run", "", ""], first: "run", second: "", seconds: 0.8 },
+    { ...BOB, steps: ["ok", "ok", "run", ""], first: "run", second: "", seconds: 1 },
+    { ...BOB, steps: ["ok", "ok", "bad", ""], first: "run", second: "", seconds: 1.2 },
+    { ...BOB, steps: ["ok", "ok", "bad", "skip"], first: "run", second: "", seconds: 1 },
+    { ...BOB, steps: ["ok", "ok", "bad", "skip"], first: "bad", second: "", seconds: 1.4 },
+    { ...BOB, steps: ["ok", "ok", "bad", "skip"], first: "bad", second: "skip", seconds: 3.5 },
+    { ...ADA, steps: ["", "", "", ""], first: "", second: "", seconds: 1.2 },
+    { ...ADA, steps: ["run", "", "", ""], first: "run", second: "", seconds: 0.7 },
+    { ...ADA, steps: ["ok", "run", "", ""], first: "run", second: "", seconds: 0.7 },
+    { ...ADA, steps: ["ok", "ok", "run", ""], first: "run", second: "", seconds: 0.7 },
+    { ...ADA, steps: ["ok", "ok", "ok", "run"], first: "run", second: "", seconds: 0.7 },
+    { ...ADA, steps: ["ok", "ok", "ok", "ok"], first: "ok", second: "", seconds: 1.3 },
+    { ...ADA, steps: ["ok", "ok", "ok", "ok"], first: "ok", second: "run", seconds: 1 },
+    last,
+  ];
+  const STEP = { "": "", run: "● running", ok: "✓ Success", bad: "✕ Failure", skip: "– skipped" };
+  const ACTION = { "": "Queued", run: "● Running", ok: "Executed", bad: "Failed", skip: "Not executed" };
+  const WORKFLOW = { "": "", run: "", ok: "✓ SUCCESS", bad: "✕ FAILED", skip: "– SKIPPED" };
+
+  const frame = FRAMES[Number(location.hash.slice(1))];
+  const get = (id) => document.getElementById(id);
+  const started = (state) => state !== "" && state !== "skip";
+  const ended = (state) => state === "ok" || state === "bad";
+
+  get("request").textContent = frame.request;
+  get("note").textContent = frame.note;
+  document.querySelectorAll(".step").forEach((row, index) => {
+    const state = frame.steps[index];
+    row.classList.toggle("on", started(state));
+    row.lastElementChild.textContent = STEP[state];
+    if (state) row.lastElementChild.classList.add(state);
+  });
+  [frame.first, frame.second].forEach((state, index) => {
+    const number = index + 1;
+    for (const id of [`node-${number}`, `action-${number}`, `result-${number}`]) {
+      get(id).classList.toggle("on", started(state));
+      get(id).classList.toggle("bad", state === "bad");
+    }
+    get(`action-${number}`).querySelector("small").textContent = ACTION[state];
+    get(`result-${number}`).textContent = ended(state) ? frame.results[index] : "";
+    get(`pill-${number}`).textContent = WORKFLOW[state];
+    if (state) get(`pill-${number}`).classList.add(state);
+  });
+  get("organizer").classList.toggle("on", frame.first === "run" || frame.second === "run");
+  get("to-authenticate").classList.toggle("on", started(frame.first));
+  get("to-greet").classList.toggle("on", started(frame.second));
+  document.querySelector("footer").classList.toggle("bad", frame.first === "bad");
+  document.querySelector("footer").classList.toggle("hidden", frame.second === "" || frame.second === "run");
+  document.title = JSON.stringify(FRAMES.map(({ seconds }) => seconds));
+</script>
+</html>

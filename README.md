@@ -1,10 +1,9 @@
 # Switchyard
 
-<p align="center">
-  <img src="resources/Logo.png" alt="Switchyard logo" width="180">
-</p>
-
-<p align="center"><em>Make complex Ruby workflows readable</em></p>
+<h3 align="center">
+  <img src="resources/Logo.png" alt="Switchyard logo" width="180"><br>
+  <em>Make complex Ruby workflows readable</em>
+</h3>
 
 <div align="center">
 
@@ -17,22 +16,30 @@
 
 </div>
 
-Switchyard is a Ruby gem that runs small actions in order. Each action declares
-what it needs and what it produces. If one fails, the remaining actions don't run.
+Switchyard is a Ruby gem that organizes complex workflows as a **pipeline of small actions**.
 
-Use it when you want to see the steps of a workflow in one place and test them
-separately. For a single calculation, a Ruby method is usually enough.
+Each action declares what it needs and what it produces. If one fails, the
+remaining actions don't run. Inside an action, `Result` and `Option` turn errors
+and missing values into values you can chain and match.
+
+Use it when a workflow has several steps and you want to see them in one place,
+or when you want to separate the business logic from the flow and write it in a
+functional style. For a single calculation, a Ruby method is usually enough.
 
 ## Why Switchyard?
 
 A service method tends to grow: validation, lookups, conditions and error
-handling end up in one place. Switchyard splits that work, and you get both
-sides at once:
+handling end up in one place.
 
-- **Readable orchestration** — the organizer lists the steps, without callbacks or nested conditionals.
+Switchyard splits that work into small actions, and you get:
+
+- **Readable orchestration** — the organizer lists the steps, without nested conditionals.
 - **Confident logic** — inside an action, errors are values (`Result`, `Option`), so every step has a visible outcome.
-- **Controlled short-circuiting** — stop on failure, or skip the remaining actions while the result stays successful.
-- **Recoverable workflows** — rollback handlers undo completed work when a later action fails.
+- **Isolated actions** — an action also runs on its own, without an organizer, so you can [test each one separately](docs/07-testing.md).
+- **Errors easy to find** — each action does one small job, and a failed workflow tells you which action failed.
+
+Switchyard builds on [LightService](https://github.com/adomokos/light-service) and
+adds a functional style inside the actions:
 
 | Inside an action | LightService | Switchyard |
 | --- | --- | --- |
@@ -45,14 +52,14 @@ sides at once:
 
 ## Features
 
-- Runs a workflow as small actions, in the order the organizer lists them, on a shared context.
-- Checks the keys that each action declares with `expects` and `promises`, and raises when one is missing.
-- Stops at the first failure, or skips the remaining actions while the result stays successful.
-- Undoes completed actions with the rollback handlers you define.
-- Provides organizer steps for conditions and loops, such as `reduce_if`, `reduce_case` and `iterate`.
-- Provides hooks before, after and around each action, and can log every step.
-- Provides `Result` and `Option` with chaining and pattern matching, also outside actions.
-- Translates messages with a built-in adapter or with I18n.
+- **Runs a workflow as small actions**, in the order the organizer lists them, on a shared context.
+- **Checks the keys** that each action declares with `expects` and `promises`, and raises when one is missing.
+- **Stops at the first failure**, or skips the remaining actions while the result stays successful.
+- **Undoes completed actions** with the rollback handlers you define.
+- **Branches and loops** with organizer steps such as `reduce_if`, `reduce_case` and `iterate`.
+- **Runs hooks before, after and around each action**, and can log every step.
+- **Chains results and matches patterns** with `Result` and `Option`, also outside actions.
+- **Translates messages** with a built-in adapter or with I18n.
 
 ## Requirements
 
@@ -87,6 +94,8 @@ Once the gem is installed, you only need to require it:
 require "switchyard"
 ```
 
+Upgrading from `functional-light-service`? See the [7.0 migration notes](CHANGELOG.md#700---2026-07-30).
+
 ## Usage
 
 Save this as `login.rb`:
@@ -97,8 +106,8 @@ require "switchyard"
 
 # A real application stores password hashes.
 USERS = {
-  "ada" => { :name => "Ada", :password => "engine", :nickname => "Countess" },
-  "alan" => { :name => "Alan", :password => "enigma", :nickname => nil }
+  "ada" => { name: "Ada", password: "engine", nickname: "Countess" },
+  "alan" => { name: "Alan", password: "enigma", nickname: nil }
 }.freeze
 
 # The workflow: which steps run, in which order.
@@ -106,7 +115,7 @@ class Login
   extend Switchyard::Organizer
 
   def self.call(request)
-    with(:request => request).reduce(Authenticate, Greet)
+    with(request: request).reduce(Authenticate, Greet)
   end
 end
 
@@ -124,7 +133,7 @@ class Authenticate
   end
 
   def self.parse(json)
-    try! { JSON.parse(json, :symbolize_names => true) }.map_err { Failure("Not a JSON request") }
+    try! { JSON.parse(json, symbolize_names: true) }.map_err { Failure("Not a JSON request") }
   end
 
   def self.complete(login)
@@ -165,7 +174,7 @@ end
   puts ctx.success? ? ctx.greeting : ctx.message
 end
 
-p Authenticate.complete(:name => "Ada") # each step is a function you can test alone
+p Authenticate.complete(name: "Ada") # each step is a function you can test alone
 ```
 
 ```sh
@@ -182,20 +191,28 @@ Wrong password
 Failure("The password is missing")
 ```
 
-The last four requests stop in `Authenticate`. `Greet` never runs.
-The same rule applies to longer workflows:
+![Bob: in Authenticate, find returns a Failure and check is skipped. The workflow fails and Greet never runs. Ada: every step returns a Success, and Greet runs.](resources/login-flow.gif)
 
-![Actions 1 and 2 succeed, action 3 fails, and action 4 is skipped.](resources/execution-flow-failed.gif)
+A `Failure` returned from the `executed` block does not stop the workflow:
+that's why `Authenticate` calls `ctx.fail!`.
 
-Three rules to remember:
+## Guides
 
-- `fail_and_return!` stops the action at once. `fail!` marks the failure but lets the block finish.
-- A `Failure` returned from the block does not stop the workflow. Call `ctx.fail!` or `ctx.fail_and_return!`.
-- `with` creates a context for each call. Don't share a live context across threads.
+The guides show how to use each part of the gem.
+
+1. [Actions](docs/01-actions.md) — run one step, declare keys and supply defaults.
+2. [Organizers](docs/02-organizers.md) — compose steps, read the log and name keys.
+3. [Organizer constructs](docs/03-organizer-constructs.md) — branch, loop and prepare the context between the steps.
+4. [Action hooks](docs/04-action-hooks.md) — run code around, before or after each action.
+5. [Error handling](docs/05-error-handling.md) — stop, skip or roll back a workflow.
+6. [Functional programming](docs/06-functional-programming.md) — chain results, match patterns and handle missing values.
+7. [Testing](docs/07-testing.md) — test a workflow or build a context for one action.
+8. [Configuration](docs/08-configuration.md) — log actions and translate messages.
 
 ## Examples
 
-Each file in [`examples`](examples) is a complete program about a bookshop. It ends with the output it prints, after `__END__`. To run one from a checkout:
+Each file in [`examples`](examples) is a complete program about a bookshop.
+Clone the repository to run them:
 
 ```sh
 ruby -Ilib examples/01_basic_pipeline.rb
@@ -253,17 +270,6 @@ The report is `coverage/coverage.xml`, in Cobertura format. The specs and `vendo
 The API documentation of the last release is at [ichelema.github.io/switchyard](https://ichelema.github.io/switchyard/).
 
 <a href="https://ichelema.github.io/switchyard/"><img src="site/documentation.png" width="600" alt="Home page of the API documentation"></a>
-
-The guides show how to use each part of the gem:
-
-- [Actions](docs/01-actions.md) — run one step, declare keys and supply defaults.
-- [Organizers](docs/02-organizers.md) — compose steps, branch, iterate and use hooks.
-- [Error handling](docs/05-error-handling.md) — stop, skip or roll back a workflow.
-- [Functional programming](docs/06-functional-programming.md) — chain results, match patterns and handle missing values.
-- [Configuration](docs/08-configuration.md) — log actions and translate messages.
-- [Testing](docs/07-testing.md) — test a workflow or build a context for one action.
-
-Upgrading from `functional-light-service`? See the [7.0 migration notes](CHANGELOG.md#700---2026-07-30).
 
 To generate the API documentation into `doc/`, run:
 
