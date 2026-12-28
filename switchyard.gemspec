@@ -9,9 +9,8 @@ Gem::Specification.new do |gem|
   gem.license       = "MIT"
   gem.metadata      = { "documentation_uri" => "https://ichelema.github.io/switchyard/" }
 
-  # The documentation site (site/, .yard-galtzo.yml) stays out of the package
-  gem.files         = `git ls-files`.split($\).grep_v(%r{\A(site/|\.yard-galtzo\.yml\z)})
-  gem.executables   = gem.files.grep(%r{^bin/}).map{ |f| File.basename(f) }
+  # Only what the user of the gem needs. RubyDoc.info reads .yardopts
+  gem.files         = `git ls-files lib docs .yardopts README.md CHANGELOG.md LICENSE`.split($\)
   gem.name          = "switchyard"
   gem.require_paths = ["lib"]
   gem.version       = Switchyard::VERSION
