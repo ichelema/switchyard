@@ -7,15 +7,3 @@
 
 [tools]
 ruby = "3.4"
-
-[tasks.check]
-description = "Full suite: rspec + rubocop (default rake task)"
-run = "bundle exec rake"
-
-[tasks.spec]
-description = "Only the tests"
-run = "bundle exec rspec spec"
-
-[tasks.rubocop]
-description = "Only the linter"
-run = "bundle exec rubocop"
