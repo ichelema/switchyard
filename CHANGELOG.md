@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Fixed
+- With `Switchyard::Configuration.logger = nil`, a missing or a reserved key raises its own error, such as `ExpectedKeysNotInContextError`. Before, it raised `NoMethodError`.
+
 ## [7.2.2] - 2026-12-27
 
 ### Removed
