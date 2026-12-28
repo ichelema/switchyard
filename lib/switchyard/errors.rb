@@ -17,7 +17,7 @@ module Switchyard
   # Switchyard infrastructure key or an existing {Context} method.
   class ReservedKeysInContextError < StandardError; end
 
-  # Raised when the option passed to {Action::Macros#expects} is not
-  # named `:default`.
+  # Raised when an option passed to {Action::Macros#expects} is not named
+  # `:default`, or when `:default` does not follow exactly one key.
   class UnusableExpectKeyDefaultError < StandardError; end
 end

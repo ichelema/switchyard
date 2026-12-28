@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Fixed
+- `expects` raises `UnusableExpectKeyDefaultError` when the class is defined if `default` comes with several keys or with no key, or if any option isn't `default` (ICH-851). Before, `expects :a, :b, default: 1` defined an action that failed at every execution, and `expects :a, default: 1, foo: 2` ignored `foo`.
+
 ## [7.2.3] - 2026-12-28
 
 ### Changed

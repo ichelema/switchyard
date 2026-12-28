@@ -103,5 +103,51 @@ describe ":expects macro using defaults" do
         end
       end.to raise_error(Switchyard::UnusableExpectKeyDefaultError)
     end
+
+    def define_action(*args)
+      Class.new do
+        extend Switchyard::Action
+
+        expects(*args)
+      end
+    end
+
+    it "is expected to name the unknown option of a single key" do
+      expect { define_action(:first, :foo => 1) }.to raise_error(
+        Switchyard::UnusableExpectKeyDefaultError, /You have foo\./
+      )
+    end
+
+    it "is expected to name the unknown option of several keys" do
+      expect { define_action(:first, :second, :foo => 1) }.to raise_error(
+        Switchyard::UnusableExpectKeyDefaultError, /You have foo\./
+      )
+    end
+
+    it "is expected to name the unknown option next to a default" do
+      expect { define_action(:first, :default => 1, :foo => 2) }.to raise_error(
+        Switchyard::UnusableExpectKeyDefaultError, /You have foo\./
+      )
+    end
+
+    it "is expected to reject a default for several keys" do
+      expect { define_action(:first, :second, :default => 1) }.to raise_error(
+        Switchyard::UnusableExpectKeyDefaultError,
+        /exactly one key, but `expects` received \[:first, :second\]/
+      )
+    end
+
+    it "is expected to reject a default without a key" do
+      expect { define_action(:default => 1) }.to raise_error(
+        Switchyard::UnusableExpectKeyDefaultError,
+        /exactly one key, but `expects` received \[\]/
+      )
+    end
+
+    it "is expected to accept keys without options and one key with a default" do
+      expect(define_action(:first).expected_keys).to eq [:first]
+      expect(define_action(:first, :second).expected_keys).to eq %i[first second]
+      expect(define_action(:first, :default => 1).expected_keys).to eq [:first]
+    end
   end
 end

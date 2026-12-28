@@ -65,11 +65,11 @@ module Switchyard
       # @example Callable default
       #   expects :locale, :default => ->(context) { context.user.locale }
       #
-      # @param args [Array<Symbol>, (Symbol, Hash)] required keys, optionally
-      #   followed by a `:default` option for one key
+      # @param args [Array<Symbol>, (Symbol, Hash)] required keys, or a single
+      #   key followed by its `:default` option
       # @return [Array<Symbol>] all keys expected by the action
-      # @raise [UnusableExpectKeyDefaultError] if the option is not named
-      #   `:default`
+      # @raise [UnusableExpectKeyDefaultError] if an option is not named
+      #   `:default`, or if `:default` does not follow exactly one key
       def expects(*args)
         if expect_key_having_default?(args)
           available_defaults[args.first] = args.last[:default]
@@ -205,12 +205,19 @@ module Switchyard
         @available_defaults ||= {}
       end
 
-      def expect_key_having_default?(key)
-        return false unless key.size == 2 && key.last.is_a?(Hash)
-        return true if key.last.key?(:default)
+      def expect_key_having_default?(args)
+        *keys, options = args
+        return false unless options.is_a?(Hash)
 
-        bad_key = key.last.keys.first
-        err_msg = "Specify defaults with a `default` key. You have #{bad_key}."
+        if options.keys != [:default]
+          bad_key = options.keys.find { |key| key != :default }
+          err_msg = "Specify defaults with a `default` key. You have #{bad_key}."
+          raise UnusableExpectKeyDefaultError, err_msg
+        end
+        return true if keys.size == 1
+
+        err_msg = "A `default` applies to exactly one key, but `expects` received " \
+                  "#{keys.inspect}. Declare each key with a default in its own `expects`."
         raise UnusableExpectKeyDefaultError, err_msg
       end
 
