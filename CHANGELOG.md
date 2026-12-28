@@ -2,7 +2,8 @@
 
 ### Changed
 - An organizer no longer prepares the log when neither the organizer nor the application has set a logger. A workflow of three small actions takes about 15% less time.
-- The gem package contains only the library, the guides, the README, the changelog and the license: 62 KB instead of 1.6 MB. The tests and the examples are in the repository.
+- The gem package contains only the library, the guides, the README, the changelog and the license: 65 KB instead of 1.6 MB. The tests and the examples are in the repository.
+- The guides in `docs/` are now eight, numbered in reading order. The organizer constructs and the action hooks have a guide of their own. The files have new names, so update your links to them.
 
 ### Fixed
 - With `Switchyard::Configuration.logger = nil`, a missing or a reserved key raises its own error, such as `ExpectedKeysNotInContextError`. Before, it raised `NoMethodError`.
