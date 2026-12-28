@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [7.2.3] - 2026-12-28
+
 ### Changed
 - An organizer no longer prepares the log when neither the organizer nor the application has set a logger. A workflow of three small actions takes about 15% less time.
 - The gem package contains only the library, the guides, the README, the changelog and the license: 65 KB instead of 1.6 MB. The tests and the examples are in the repository.
