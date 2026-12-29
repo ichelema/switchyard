@@ -110,4 +110,98 @@ describe Switchyard::Enum do
       end.to raise_error ArgumentError, "No block given to `Nullary`"
     end
   end
+
+  context "when a variant receives a value or a class instead of a guard" do
+    [1, 2, nil, false, Integer, 1..3].each do |pattern|
+      it "Result rejects `Success(#{pattern.inspect})`" do
+        expect do
+          Switchyard::Result.Success(2).match do
+            Success(pattern) { |s| s }
+            Success() { |s| s }
+            Failure() { |f| f }
+          end
+        end.to raise_error(ArgumentError, /`Success\(#{Regexp.escape(pattern.inspect)}\)`.*where/)
+      end
+    end
+
+    it "Option rejects it even when the value is another variant" do
+      expect do
+        Switchyard::Option.None.match do
+          Some(1) { |s| s }
+          None() { 0 }
+        end
+      end.to raise_error(ArgumentError, /`Some\(1\)`.*where/)
+    end
+
+    it "a custom enum rejects it and shows every argument" do
+      expect do
+        MyEnym.Binary(1, 2).match do
+          Nullary() { 0 }
+          Unary() { |a| a }
+          Binary(1, 2) { |a, b| a + b }
+        end
+      end.to raise_error(ArgumentError, /`Binary\(1, 2\)`.*where/)
+    end
+  end
+
+  context "when a guarded block has no parameters" do
+    it "Result evaluates the guard" do
+      outcomes = [1, 2].map do |number|
+        Switchyard::Result.Success(number).match do
+          Success(where { s == 1 }) { "one" }
+          Success() { "other" }
+          Failure() { "error" }
+        end
+      end
+
+      expect(outcomes).to eq %w[one other]
+    end
+
+    it "Option evaluates the guard of Some and of None" do
+      enabled = false
+      outcomes = [Switchyard::Option.Some(1), Switchyard::Option.None].map do |option|
+        option.match do
+          Some(where { s > 1 }) { "many" }
+          Some() { "one" }
+          None(where { enabled }) { "enabled" }
+          None() { "none" }
+        end
+      end
+
+      expect(outcomes).to eq %w[one none]
+    end
+
+    it "a custom enum evaluates the guard with the declared names" do
+      outcomes = [MyEnym.Binary(1, 1), MyEnym.Binary(1, 2), MyEnym.Unary(3)].map do |value|
+        value.match do
+          Nullary() { "nullary" }
+          Unary(where { a == 3 }) { "three" }
+          Unary() { "unary" }
+          Binary(where { a == b }) { "equal" }
+          Binary() { "different" }
+        end
+      end
+
+      expect(outcomes).to eq %w[equal different three]
+    end
+
+    it "raises MatchError when no guard matches" do
+      expect do
+        Switchyard::Result.Success(2).match do
+          Success(where { s == 1 }) { "one" }
+          Failure() { "error" }
+        end
+      end.to raise_error(Switchyard::Enum::MatchError, /No match could be made/)
+    end
+  end
+
+  it "accepts a block that ignores several values with `_`" do
+    outcome = MyEnym.Binary(1, 2).match do
+      Nullary() { 0 }
+      Unary() { |_| 1 }
+      Binary() { |_, _| 2 }
+    end
+
+    expect(outcome).to eq 2
+  end
 end

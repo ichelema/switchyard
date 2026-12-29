@@ -1,6 +1,10 @@
 ## [Unreleased]
 
 ### Fixed
+- `match` no longer ignores what it can't use as a condition (ICH-850). These fixes can change the result of existing code, so check your `match` blocks:
+  - A value or a class passed to a variant, as in `Success(1) { ... }`, raises an `ArgumentError` that points to `where`. Before, the block matched every `Success`.
+  - A `where` guard also works when the block has no parameters, as in `Success(where { s == 1 }) { ... }`. Before, the guard was ignored and the block always matched.
+- A `match` block can use `_` for more than one value, as in `Rect() { |_, _| ... }`. Before, it raised `ArgumentError: duplicate member: _`.
 - `expects` raises `UnusableExpectKeyDefaultError` when the class is defined if `default` comes with several keys or with no key, or if any option isn't `default` (ICH-851). Before, `expects :a, :b, default: 1` defined an action that failed at every execution, and `expects :a, default: 1, foo: 2` ignored `foo`.
 
 ## [7.2.3] - 2026-12-28

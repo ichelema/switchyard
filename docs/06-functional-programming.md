@@ -269,11 +269,11 @@ Success(1).match do
 end # => "Success 1"
 ```
 
-Note1: the guard has access to variable names defined by the block arguments.
+Note1: the guard has access to variable names defined by the block arguments. If the block has no parameters, the guard uses the names declared by the variant: `s` for `Success` and `Some`, `f` for `Failure`.
 
 Note2: the guard is not evaluated using the enclosing context's `self`; if you need to call methods on the enclosing scope, you must specify a receiver.
 
-Note3: a value or a class goes in the guard. In `Success(1) { ... }` the `1` is ignored, and the block matches every `Success`.
+Note3: a value or a class goes in the guard. `Success(1) { ... }` raises an `ArgumentError`.
 
 Also you can match the result class
 

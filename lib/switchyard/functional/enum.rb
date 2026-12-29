@@ -39,9 +39,12 @@ module Switchyard
         #
         # Uses the enum's generated `Matcher` class to dispatch.
         #
-        # @yield a block with case clauses (variant names)
+        # @yield a block with case clauses (variant names), each with an
+        #   optional `where` guard
         # @return [Object] the matched block's return value
         # @raise [Enum::MatchError] when no variant matches
+        # @raise [ArgumentError] when a clause receives a value or a class
+        #   instead of a guard
         def match(&)
           parent.match(self, &)
         end
@@ -273,19 +276,19 @@ module Switchyard
         type_matches.each do |match|
           obj, _type, block, args, guard = match
 
-          return caller_ctx.instance_eval(&block) if args.empty?
-
-          if args.count != obj.args.count
+          if !args.empty? && args.count != obj.args.count
             msg = "Pattern (#{args.join(', ')}) must match (#{obj.args.join(', ')})"
             raise Enum::MatchError, msg
           end
 
-          guard_ctx = guard_context(obj, args)
-          return caller_ctx.instance_exec(* obj.wrapped_values, &block) unless guard
+          # A block without parameters names nothing: the guard then reads the
+          # names declared by the variant
+          guard_args = args.empty? ? obj.args : args
+          next if guard && !guard_context(obj, guard_args).instance_exec(obj, &guard)
 
-          if guard && guard_ctx.instance_exec(obj, &guard)
-            return caller_ctx.instance_exec(* obj.wrapped_values, &block)
-          end
+          return caller_ctx.instance_eval(&block) if args.empty?
+
+          return caller_ctx.instance_exec(* obj.wrapped_values, &block)
         end
 
         raise Enum::MatchError, "No match could be made"
@@ -300,6 +303,9 @@ module Switchyard
       end
 
       def self.guard_context(obj, args)
+        # Before Ruby 3.3 Struct.new needs at least one member
+        return Object.new if args.empty?
+
         # Struct.new defines a class: do it once per signature,
         # not on every guarded match
         @guard_structs ||= {}
@@ -331,8 +337,15 @@ module Switchyard
       end
 
       type_variants.each do |m|
-        define_method(m) do |guard = nil, &inner_block|
+        define_method(m) do |*pattern, &inner_block|
           raise ArgumentError, "No block given to `#{m}`" if inner_block.nil?
+
+          guard = pattern.first
+          unless pattern.empty? || (pattern.size == 1 && guard.is_a?(Proc))
+            msg = "Unsupported pattern `#{m}(#{pattern.map(&:inspect).join(', ')})`. " \
+                  "Compare values and classes in a guard: `#{m}(where { ... })`."
+            raise ArgumentError, msg
+          end
 
           params_spec = inner_block.parameters
           if params_spec.any? { |spec| spec.size < 2 }
@@ -347,8 +360,6 @@ module Switchyard
           args = params_spec.map { |spec| spec[1] }
 
           type = mod.const_get(m)
-
-          guard = nil if guard && !guard.is_a?(Proc)
 
           @matches << [@obj, type, inner_block, args, guard]
         end
