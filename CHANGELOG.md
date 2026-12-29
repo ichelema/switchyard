@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [7.2.4] - 2026-12-29
+
 ### Fixed
 - `match` no longer ignores what it can't use as a condition (ICH-850). These fixes can change the result of existing code, so check your `match` blocks:
   - A value or a class passed to a variant, as in `Success(1) { ... }`, raises an `ArgumentError` that points to `where`. Before, the block matched every `Success`.

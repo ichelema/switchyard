@@ -4,5 +4,5 @@ module Switchyard
   # The current version of the Switchyard gem.
   #
   # Follows semantic versioning (`major.minor.patch`).
-  VERSION = "7.2.3"
+  VERSION = "7.2.4"
 end
