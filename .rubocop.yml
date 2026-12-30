@@ -7,10 +7,8 @@ AllCops:
   Exclude:
     - 'lib/switchyard.rb'
     - 'vendor/bundle/**/*'
-    - 'gemfiles/vendor/bundle/**/*'
     - 'bin/*'
     - 'switchyard.gemspec'
-    - 'audit/**/*'
     - 'site/templates/**/*'
   NewCops: enable
   SuggestExtensions: false
