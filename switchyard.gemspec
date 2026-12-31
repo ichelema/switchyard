@@ -5,9 +5,13 @@ Gem::Specification.new do |gem|
   gem.email         = ["miboscol@gmail.com"]
   gem.description   = %q{Switchyard combines the Organizer/Action/Context pattern of LightService with functional programming constructs (Result/Option monads, pattern matching) inspired by Deterministic: complex workflows are organized into small single-purpose actions with functional error handling.}
   gem.summary       = %q{A service skeleton with an emphasis on simplicity with a pinch of functional programming}
-  gem.homepage      = "https://github.com/ichelema/switchyard"
+  gem.homepage      = "https://switchyard.it"
   gem.license       = "MIT"
-  gem.metadata      = { "documentation_uri" => "https://ichelema.github.io/switchyard/" }
+  gem.metadata      = {
+    "documentation_uri" => "https://ichelema.github.io/switchyard/",
+    "source_code_uri"   => "https://github.com/ichelema/switchyard",
+    "changelog_uri"     => "https://github.com/ichelema/switchyard/blob/master/CHANGELOG.md"
+  }
 
   # Only what the user of the gem needs. RubyDoc.info reads .yardopts
   gem.files         = `git ls-files lib docs .yardopts README.md CHANGELOG.md LICENSE`.split($\)

@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Changed
+- The gem homepage is now [switchyard.it](https://switchyard.it). The gem page on RubyGems also links to the source code and the changelog.
+
 ## [7.2.4] - 2026-12-29
 
 ### Fixed
