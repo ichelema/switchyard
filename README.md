@@ -7,6 +7,8 @@
 
 <div align="center">
 
+**[switchyard.it](https://switchyard.it)** · [API documentation](https://ichelema.github.io/switchyard/)
+
 [![Gem Version](https://img.shields.io/gem/v/switchyard.svg)](https://rubygems.org/gems/switchyard)
 [![Ruby >= 3.1](https://img.shields.io/badge/Ruby-%3E%3D%203.1-CC342D.svg)](https://www.ruby-lang.org/)
 [![CI Tests](https://github.com/ichelema/switchyard/actions/workflows/project-build.yml/badge.svg)](https://github.com/ichelema/switchyard/actions/workflows/project-build.yml)
